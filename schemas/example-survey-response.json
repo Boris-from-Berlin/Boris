@@ -1,0 +1,280 @@
+{
+  "metadata": {
+    "submittedAt": "2026-02-05T14:30:00.000Z",
+    "version": "1.0"
+  },
+  "projectBasics": {
+    "title": "TaskFlow Pro",
+    "summary": "Eine App zur Verwaltung von Team-Aufgaben mit KI-gestutzter Priorisierung und Zeitschatzung",
+    "contact": {
+      "name": "Max Mustermann",
+      "role": "Product Owner",
+      "email": "max.mustermann@beispiel.de",
+      "phone": "+49 30 12345678"
+    },
+    "stakeholders": [
+      {
+        "name": "Anna Schmidt",
+        "role": "CTO",
+        "responsibility": "Technische Entscheidungen"
+      },
+      {
+        "name": "Peter Weber",
+        "role": "Marketing Lead",
+        "responsibility": "Go-to-Market Strategie"
+      }
+    ]
+  },
+  "problemAndTarget": {
+    "problemStatement": "Teams verlieren taglich durchschnittlich 2 Stunden durch ineffiziente Aufgabenverwaltung, unklare Prioritaten und fehlende Ubersicht uber Projektfortschritte. Bestehende Tools sind entweder zu komplex oder bieten keine intelligente Priorisierung.",
+    "currentSolutions": ["multiple_tools", "manual"],
+    "existingSoftware": "Trello, Asana, Excel",
+    "primaryUsers": ["b2b", "internal"],
+    "personas": [
+      {
+        "role": "Projektmanager",
+        "demographics": "30-45 Jahre, Burotatigkeit",
+        "techExpertise": "4",
+        "goals": "Projektubersicht behalten, Team effizient koordinieren, Deadlines einhalten",
+        "painPoints": "Zu viele Tools, keine automatische Priorisierung, zeitaufwendige Status-Updates",
+        "context": "Im Buro am Desktop, unterwegs kurze Checks auf dem Handy"
+      },
+      {
+        "role": "Entwickler",
+        "demographics": "25-40 Jahre, technisch versiert",
+        "techExpertise": "5",
+        "goals": "Klare Aufgaben, ungestorte Arbeitszeit, transparente Prioritaten",
+        "painPoints": "Standig wechselnde Prioritaten, zu viele Meetings, unklare Anforderungen",
+        "context": "Hauptsachlich am Desktop, IDE-Integration gewunscht"
+      }
+    ],
+    "targetGroupSize": "10000-100000",
+    "competitors": "Asana (asana.com), Monday.com (monday.com), ClickUp (clickup.com), Notion (notion.so)",
+    "uniqueValue": "KI-gestutzte Priorisierung, die automatisch Dringlichkeit und Wichtigkeit bewertet. Integrierte Zeitschatzung basierend auf historischen Daten. Minimalistisches UI ohne Feature-Overload."
+  },
+  "visionAndGoals": {
+    "vision": "TaskFlow Pro wird die fuhrende Aufgabenverwaltung fur mittelstandische Tech-Teams, die intelligente Automatisierung mit einfacher Bedienung verbindet. In 3 Jahren mochten wir 50.000 aktive Teams und eine Integration in alle gangigen Entwickler-Tools haben.",
+    "goals": [
+      "MVP mit Kernfunktionen (Aufgaben, Projekte, Team-Ubersicht) launchen",
+      "KI-Priorisierung mit 85% Trefferquote implementieren",
+      "Mobile Apps fur iOS und Android bereitstellen",
+      "Integration mit Slack, GitHub und Jira ermoglichen",
+      "1.000 Beta-Tester gewinnen"
+    ],
+    "kpis": [
+      {
+        "type": "active_users",
+        "name": "Anzahl aktiver Nutzer",
+        "target": "10.000"
+      },
+      {
+        "type": "engagement",
+        "name": "User Engagement",
+        "target": "DAU/MAU > 40%"
+      },
+      {
+        "type": "nps",
+        "name": "NPS/Kundenzufriedenheit",
+        "target": "50+"
+      },
+      {
+        "type": "revenue",
+        "name": "Revenue/MRR",
+        "target": "50.000 EUR"
+      }
+    ],
+    "launchDate": "2026-09-01",
+    "timingFactors": ["investor", "competitor"]
+  },
+  "features": [
+    {
+      "name": "Aufgabenverwaltung",
+      "description": "Erstellen, Bearbeiten, Zuweisen und Verwalten von Aufgaben mit Deadlines, Tags und Beschreibungen",
+      "priority": "must",
+      "userStory": {
+        "user": "Projektmanager",
+        "action": "Aufgaben erstellen und meinem Team zuweisen",
+        "benefit": "alle wissen, was zu tun ist"
+      },
+      "acceptanceCriteria": "Aufgaben konnen erstellt, bearbeitet, zugewiesen und als erledigt markiert werden. Deadlines werden angezeigt."
+    },
+    {
+      "name": "KI-Priorisierung",
+      "description": "Automatische Priorisierung von Aufgaben basierend auf Deadline, Abhangigkeiten und historischen Daten",
+      "priority": "must",
+      "userStory": {
+        "user": "Entwickler",
+        "action": "automatisch priorisierte Aufgaben sehen",
+        "benefit": "ich immer an den wichtigsten Dingen arbeite"
+      },
+      "acceptanceCriteria": "KI schlagt Prioritaten vor, Nutzer kann uberschreiben, Priorisierung wird taglich aktualisiert"
+    },
+    {
+      "name": "Projekt-Dashboard",
+      "description": "Ubersichtliches Dashboard mit Projektfortschritt, anstehenden Deadlines und Team-Auslastung",
+      "priority": "must",
+      "userStory": {
+        "user": "Projektmanager",
+        "action": "auf einen Blick den Projektstatus sehen",
+        "benefit": "ich schnell Entscheidungen treffen kann"
+      },
+      "acceptanceCriteria": "Dashboard zeigt: Fortschritt in %, uberffallige Aufgaben, nachste Deadlines, Team-Kapazitat"
+    },
+    {
+      "name": "Slack-Integration",
+      "description": "Bidirektionale Integration mit Slack fur Benachrichtigungen und Aufgabenerstellung",
+      "priority": "should",
+      "userStory": {
+        "user": "Team-Mitglied",
+        "action": "Aufgaben direkt aus Slack erstellen",
+        "benefit": "ich meinen Workflow nicht unterbrechen muss"
+      },
+      "acceptanceCriteria": "Aufgaben konnen uber Slack-Slash-Command erstellt werden, Benachrichtigungen werden in Slack gepostet"
+    },
+    {
+      "name": "Zeiterfassung",
+      "description": "Integrierte Zeiterfassung mit Start/Stop-Timer und manueller Eingabe",
+      "priority": "nice",
+      "userStory": {
+        "user": "Entwickler",
+        "action": "meine Arbeitszeit pro Aufgabe erfassen",
+        "benefit": "Schatzungen fur zukunftige Aufgaben besser werden"
+      },
+      "acceptanceCriteria": "Timer kann gestartet/gestoppt werden, Zeit kann manuell eingetragen werden, Zeitreports sind exportierbar"
+    }
+  ],
+  "featureSettings": {
+    "accountRequired": "required",
+    "authMethods": ["email", "social", "sso"],
+    "hasRoles": "yes",
+    "roles": [
+      {
+        "name": "Admin",
+        "permissions": "Volle Rechte, Nutzerverwaltung, Abrechnungseinstellungen"
+      },
+      {
+        "name": "Manager",
+        "permissions": "Projekte erstellen/bearbeiten, Team verwalten, Reports einsehen"
+      },
+      {
+        "name": "Mitglied",
+        "permissions": "Aufgaben bearbeiten, eigene Zeiterfassung, Kommentare"
+      }
+    ],
+    "notifications": ["push", "email", "inapp"],
+    "canUpload": "yes",
+    "uploadFormats": ["images", "pdf"],
+    "canExport": "yes",
+    "exportFormats": ["csv", "pdf"],
+    "searchFunction": "advanced",
+    "offlineCapability": "partial"
+  },
+  "technicalRequirements": {
+    "platforms": ["web", "ios", "android"],
+    "browsers": ["chrome", "firefox", "safari", "edge"],
+    "concurrentUsers": "1000-10000",
+    "performance": {
+      "maxLoadTime": "2",
+      "maxResponseTime": "0.5",
+      "other": "99.9% Uptime SLA"
+    },
+    "hasIntegrations": "yes",
+    "integrations": [
+      {
+        "system": "Slack",
+        "purpose": "Benachrichtigungen und Aufgabenerstellung",
+        "flow": "bidirectional"
+      },
+      {
+        "system": "GitHub",
+        "purpose": "Issue-Synchronisation",
+        "flow": "bidirectional"
+      },
+      {
+        "system": "Google Calendar",
+        "purpose": "Deadline-Synchronisation",
+        "flow": "export"
+      }
+    ],
+    "needsAdmin": "yes",
+    "adminFeatures": "Nutzerverwaltung, Team-Einstellungen, Abrechnungshistorie, Audit-Logs",
+    "needsCMS": "no",
+    "hasPayments": "yes",
+    "paymentProviders": ["stripe"],
+    "pricingModel": ["subscription", "freemium"]
+  },
+  "designUX": {
+    "hasBrandGuidelines": "yes_partial",
+    "brand": {
+      "logo": "taskflow-logo.svg",
+      "colors": "#2563eb, #1e40af, #10b981",
+      "fonts": "Inter",
+      "styleGuideUrl": ""
+    },
+    "inspirations": [
+      "https://linear.app",
+      "https://notion.so",
+      "https://height.app"
+    ],
+    "designStyle": "minimalist",
+    "accessibilityStandard": "wcag_aa",
+    "multilingual": "yes",
+    "languages": "DE, EN",
+    "uxFeatures": ["onboarding", "tooltips", "help_center"]
+  },
+  "privacyCompliance": {
+    "userLocations": ["germany", "eu"],
+    "compliance": ["dsgvo"],
+    "cookieBanner": "yes",
+    "dataHosting": "germany",
+    "sensitiveData": "no",
+    "encryption": "required"
+  },
+  "analytics": {
+    "tools": ["mixpanel", "hotjar"],
+    "trackingEvents": [
+      "User Registration",
+      "Task Created",
+      "Task Completed",
+      "Project Created",
+      "Integration Connected",
+      "Subscription Started"
+    ],
+    "abTesting": "yes"
+  },
+  "support": {
+    "team": "hybrid",
+    "channels": ["email", "live_chat"],
+    "bugTracking": "integrated",
+    "updateFrequency": "monthly"
+  },
+  "budget": {
+    "amount": "50000-100000",
+    "devTeam": "external",
+    "devTeamAgency": "Digitale Dinge GmbH",
+    "teamSkills": ["uxui"]
+  },
+  "risks": {
+    "technicalRisks": "KI-Priorisierung muss ausreichend trainiert werden, Skalierung bei schnellem Wachstum, Real-time Sync zwischen Geraten",
+    "hasThirdPartyDeps": "yes",
+    "thirdPartyDeps": "OpenAI API fur KI-Features, Stripe fur Payments, Slack/GitHub APIs",
+    "legalConstraints": "DSGVO-Konformitat zwingend erforderlich, Datenverarbeitungsvertrage mit Subunternehmen",
+    "projectRisks": "Enge Timeline bis zum Investor-Meeting, begrenzte interne Ressourcen fur Testing"
+  },
+  "postLaunch": {
+    "growthStrategy": ["content", "partnerships"],
+    "futureFeatures": "Desktop-App, erweiterte Reports, Team-Analytics, Jira-Integration, API fur Drittanbieter",
+    "scalingStrategy": "Cloud-native Architektur mit Auto-Scaling, CDN fur statische Assets, Read-Replicas fur Datenbank"
+  },
+  "additionalInfo": {
+    "hasPrototypes": "yes",
+    "prototypesUrl": "https://figma.com/file/xxx",
+    "hasResearch": "yes",
+    "researchUrl": "https://docs.google.com/xxx",
+    "hasBetaTesters": "yes",
+    "betaTesterCount": "50",
+    "additionalInfo": "Wir haben bereits eine Warteliste mit 500 interessierten Nutzern. Der Hauptfokus liegt auf der Benutzerfreundlichkeit - wir mochten explizit NICHT feature-uberladen sein wie die Konkurrenz.",
+    "referralSource": "referral",
+    "mostImportant": "Die App muss intuitiv und schnell sein. Nutzer sollen innerhalb von 2 Minuten ihre erste Aufgabe erstellt haben. Die KI-Priorisierung ist unser Differenzierungsmerkmal und muss zuverlassig funktionieren."
+  }
+}

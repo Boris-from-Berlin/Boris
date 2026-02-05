@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRD Discovery Fragebogen | Digitale Dinge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="survey-container">
+        <!-- Header -->
+        <header class="survey-header">
+            <div class="logo">
+                <span class="logo-text">Digitale<span class="logo-accent">Dinge</span></span>
+            </div>
+            <h1>PRD Discovery Fragebogen</h1>
+            <p class="subtitle">Application Development</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="currentSection">1</span> von <span id="totalSections">13</span> Abschnitten
+            </div>
+        </div>
+
+        <!-- Survey Form -->
+        <form id="prdSurvey" class="survey-form">
+
+            <!-- TEIL 1: Projekt-Grundlagen -->
+            <section class="form-section active" data-section="1">
+                <div class="section-header">
+                    <span class="section-number">01</span>
+                    <h2>Projekt-Grundlagen</h2>
+                    <p class="section-description">Grundlegende Informationen zu Ihrem Projekt</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectTitle" class="required">1. Wie lautet der Arbeitstitel Ihrer Applikation?</label>
+                    <input type="text" id="projectTitle" name="projectTitle" required placeholder="z.B. TaskFlow Pro">
+                </div>
+
+                <div class="form-group">
+                    <label for="projectSummary" class="required">2. In einem Satz: Was macht Ihre Applikation?</label>
+                    <input type="text" id="projectSummary" name="projectSummary" required maxlength="200" placeholder="z.B. Eine App zur Verwaltung von Team-Aufgaben mit KI-gestützter Priorisierung">
+                    <span class="char-counter"><span id="summaryCount">0</span>/200</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">3. Wer ist der Hauptansprechpartner für dieses Projekt?</label>
+                    <div class="input-grid">
+                        <div class="input-wrapper">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" name="contactName" required>
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="contactRole">Rolle</label>
+                            <input type="text" id="contactRole" name="contactRole" required>
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="contactEmail">E-Mail</label>
+                            <input type="email" id="contactEmail" name="contactEmail" required>
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="contactPhone">Telefon</label>
+                            <input type="tel" id="contactPhone" name="contactPhone">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>4. Wer sind weitere Stakeholder/Entscheidungsträger?</label>
+                    <div id="stakeholders" class="dynamic-list">
+                        <div class="stakeholder-entry">
+                            <input type="text" name="stakeholder_name[]" placeholder="Name">
+                            <input type="text" name="stakeholder_role[]" placeholder="Rolle">
+                            <input type="text" name="stakeholder_responsibility[]" placeholder="Verantwortungsbereich">
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addStakeholder()">+ Weiteren Stakeholder hinzufugen</button>
+                </div>
+            </section>
+
+            <!-- TEIL 2: Problem & Zielgruppe -->
+            <section class="form-section" data-section="2">
+                <div class="section-header">
+                    <span class="section-number">02</span>
+                    <h2>Problem & Zielgruppe</h2>
+                    <p class="section-description">Verstehen Sie Ihre Nutzer und deren Herausforderungen</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="problemStatement" class="required">5. Welches konkrete Problem lost Ihre Applikation?</label>
+                    <textarea id="problemStatement" name="problemStatement" required maxlength="500" rows="4" placeholder="Beschreiben Sie das Problem, das Ihre App lost..."></textarea>
+                    <span class="char-counter"><span id="problemCount">0</span>/500</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">6. Wie wird dieses Problem aktuell gelost?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="currentSolution[]" value="manual">
+                            <span class="checkmark"></span>
+                            Manuell / mit Excel/Google Sheets
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="currentSolution[]" value="existing_software">
+                            <span class="checkmark"></span>
+                            Mit bestehender Software
+                            <input type="text" name="existingSoftware" class="inline-input" placeholder="Welche?">
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="currentSolution[]" value="ignored">
+                            <span class="checkmark"></span>
+                            Gar nicht - das Problem wird ignoriert
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="currentSolution[]" value="multiple_tools">
+                            <span class="checkmark"></span>
+                            Mit mehreren Tools zusammen
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="currentSolution[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="currentSolutionOther" class="inline-input" placeholder="Bitte angeben">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">7. Wer sind Ihre primaren Nutzer?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="primaryUsers[]" value="b2b">
+                            <span class="checkmark"></span>
+                            B2B-Kunden (Unternehmen)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="primaryUsers[]" value="b2c">
+                            <span class="checkmark"></span>
+                            B2C-Endkunden
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="primaryUsers[]" value="internal">
+                            <span class="checkmark"></span>
+                            Interne Mitarbeiter
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="primaryUsers[]" value="partners">
+                            <span class="checkmark"></span>
+                            Partner/Reseller
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="primaryUsers[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="primaryUsersOther" class="inline-input" placeholder="Bitte angeben">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>8. Beschreiben Sie Ihre Hauptzielgruppe detailliert:</label>
+                    <div id="personas" class="persona-container">
+                        <div class="persona-card">
+                            <h4>Persona 1</h4>
+                            <div class="persona-fields">
+                                <div class="input-wrapper">
+                                    <label>Berufsbezeichnung/Rolle</label>
+                                    <input type="text" name="persona_role[]" placeholder="z.B. Marketing Manager">
+                                </div>
+                                <div class="input-wrapper">
+                                    <label>Alter/Demografie</label>
+                                    <input type="text" name="persona_demo[]" placeholder="z.B. 30-45 Jahre">
+                                </div>
+                                <div class="input-wrapper">
+                                    <label>Technische Expertise (1-5)</label>
+                                    <input type="range" name="persona_tech[]" min="1" max="5" value="3" class="slider">
+                                    <div class="slider-labels">
+                                        <span>Anfanger</span>
+                                        <span>Experte</span>
+                                    </div>
+                                </div>
+                                <div class="input-wrapper full-width">
+                                    <label>Hauptziele/Motivationen</label>
+                                    <textarea name="persona_goals[]" rows="2" placeholder="Was mochte diese Person erreichen?"></textarea>
+                                </div>
+                                <div class="input-wrapper full-width">
+                                    <label>Schmerzpunkte</label>
+                                    <textarea name="persona_painpoints[]" rows="2" placeholder="Welche Probleme hat diese Person?"></textarea>
+                                </div>
+                                <div class="input-wrapper full-width">
+                                    <label>Typischer Nutzungskontext</label>
+                                    <input type="text" name="persona_context[]" placeholder="z.B. Im Buro, unterwegs, abends zuhause">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addPersona()">+ Weitere Persona hinzufugen</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">9. Wie gross ist Ihre Zielgruppe? (geschatzt)</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="targetGroupSize" value="<1000" required>
+                            <span class="radio-mark"></span>
+                            &lt; 1.000 Nutzer
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="targetGroupSize" value="1000-10000">
+                            <span class="radio-mark"></span>
+                            1.000 - 10.000
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="targetGroupSize" value="10000-100000">
+                            <span class="radio-mark"></span>
+                            10.000 - 100.000
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="targetGroupSize" value="100000-1000000">
+                            <span class="radio-mark"></span>
+                            100.000 - 1 Mio.
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="targetGroupSize" value=">1000000">
+                            <span class="radio-mark"></span>
+                            &gt; 1 Mio.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="competitors">10. Kennen Sie direkte Wettbewerber oder ahnliche Losungen?</label>
+                    <textarea id="competitors" name="competitors" rows="3" placeholder="Namen und URLs der Wettbewerber..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="uniqueValue">11. Was macht Ihre Losung anders/besser als Alternativen?</label>
+                    <textarea id="uniqueValue" name="uniqueValue" rows="3" placeholder="Ihr Unique Selling Proposition..."></textarea>
+                </div>
+            </section>
+
+            <!-- TEIL 3: Vision, Ziele & Success Metrics -->
+            <section class="form-section" data-section="3">
+                <div class="section-header">
+                    <span class="section-number">03</span>
+                    <h2>Vision, Ziele & Success Metrics</h2>
+                    <p class="section-description">Definieren Sie Erfolg fur Ihr Produkt</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="vision" class="required">12. Was ist Ihre langfristige Vision fur diese Applikation (2-3 Jahre)?</label>
+                    <textarea id="vision" name="vision" required rows="4" placeholder="Wo sehen Sie Ihr Produkt in 2-3 Jahren?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">13. Was sind die Hauptziele fur Version 1.0?</label>
+                    <div id="goals" class="dynamic-list">
+                        <div class="goal-entry">
+                            <span class="goal-number">1</span>
+                            <input type="text" name="goals[]" required placeholder="Ziel eingeben...">
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addGoal()">+ Weiteres Ziel hinzufugen</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">14. Wie messen Sie den Erfolg? Welche KPIs sind wichtig?</label>
+                    <div class="kpi-grid">
+                        <label class="checkbox-label kpi-item">
+                            <input type="checkbox" name="kpis[]" value="active_users">
+                            <span class="checkmark"></span>
+                            <div class="kpi-content">
+                                <span>Anzahl aktiver Nutzer</span>
+                                <input type="text" name="kpi_active_users_target" class="kpi-target" placeholder="Ziel">
+                            </div>
+                        </label>
+                        <label class="checkbox-label kpi-item">
+                            <input type="checkbox" name="kpis[]" value="conversion">
+                            <span class="checkmark"></span>
+                            <div class="kpi-content">
+                                <span>Conversion Rate</span>
+                                <input type="text" name="kpi_conversion_target" class="kpi-target" placeholder="Ziel %">
+                            </div>
+                        </label>
+                        <label class="checkbox-label kpi-item">
+                            <input type="checkbox" name="kpis[]" value="revenue">
+                            <span class="checkmark"></span>
+                            <div class="kpi-content">
+                                <span>Revenue/MRR</span>
+                                <input type="text" name="kpi_revenue_target" class="kpi-target" placeholder="Ziel EUR">
+                            </div>
+                        </label>
+                        <label class="checkbox-label kpi-item">
+                            <input type="checkbox" name="kpis[]" value="engagement">
+                            <span class="checkmark"></span>
+                            <div class="kpi-content">
+                                <span>User Engagement</span>
+                                <input type="text" name="kpi_engagement_target" class="kpi-target" placeholder="Ziel">
+                            </div>
+                        </label>
+                        <label class="checkbox-label kpi-item">
+                            <input type="checkbox" name="kpis[]" value="nps">
+                            <span class="checkmark"></span>
+                            <div class="kpi-content">
+                                <span>NPS/Kundenzufriedenheit</span>
+                                <input type="text" name="kpi_nps_target" class="kpi-target" placeholder="Ziel">
+                            </div>
+                        </label>
+                        <label class="checkbox-label kpi-item">
+                            <input type="checkbox" name="kpis[]" value="task_completion">
+                            <span class="checkmark"></span>
+                            <div class="kpi-content">
+                                <span>Task Completion Rate</span>
+                                <input type="text" name="kpi_task_target" class="kpi-target" placeholder="Ziel %">
+                            </div>
+                        </label>
+                        <label class="checkbox-label kpi-item">
+                            <input type="checkbox" name="kpis[]" value="time_to_value">
+                            <span class="checkmark"></span>
+                            <div class="kpi-content">
+                                <span>Time-to-Value</span>
+                                <input type="text" name="kpi_ttv_target" class="kpi-target" placeholder="Ziel">
+                            </div>
+                        </label>
+                        <label class="checkbox-label kpi-item">
+                            <input type="checkbox" name="kpis[]" value="other">
+                            <span class="checkmark"></span>
+                            <div class="kpi-content">
+                                <span>Sonstiges:</span>
+                                <input type="text" name="kpi_other_name" class="kpi-target" placeholder="KPI Name">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="launchDate" class="required">15. Wann muss die App live gehen? (Deadline)</label>
+                    <input type="date" id="launchDate" name="launchDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>16. Gibt es externe Faktoren, die das Timing beeinflussen?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="timingFactors[]" value="event">
+                            <span class="checkmark"></span>
+                            Messe/Event
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="timingFactors[]" value="seasonal">
+                            <span class="checkmark"></span>
+                            Saisonales Geschaft
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="timingFactors[]" value="competitor">
+                            <span class="checkmark"></span>
+                            Wettbewerbs-Launch
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="timingFactors[]" value="investor">
+                            <span class="checkmark"></span>
+                            Investoren-Deadline
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="timingFactors[]" value="contract">
+                            <span class="checkmark"></span>
+                            Vertragliche Verpflichtung
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="timingFactors[]" value="none">
+                            <span class="checkmark"></span>
+                            Nein
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="timingFactors[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="timingFactorsOther" class="inline-input" placeholder="Bitte angeben">
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEIL 4: Features & Funktionalitat -->
+            <section class="form-section" data-section="4">
+                <div class="section-header">
+                    <span class="section-number">04</span>
+                    <h2>Features & Funktionalitat</h2>
+                    <p class="section-description">Definieren Sie die Kernfunktionen Ihrer Applikation</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">17. Listen Sie alle gewunschten Features auf:</label>
+                    <div id="features" class="features-container">
+                        <div class="feature-card">
+                            <div class="feature-header">
+                                <h4>Feature 1</h4>
+                                <button type="button" class="btn-remove" onclick="removeFeature(this)">Entfernen</button>
+                            </div>
+                            <div class="feature-fields">
+                                <div class="input-wrapper">
+                                    <label>Feature-Name</label>
+                                    <input type="text" name="feature_name[]" required placeholder="z.B. Benutzerregistrierung">
+                                </div>
+                                <div class="input-wrapper full-width">
+                                    <label>Beschreibung</label>
+                                    <textarea name="feature_description[]" rows="2" placeholder="Was macht dieses Feature?"></textarea>
+                                </div>
+                                <div class="input-wrapper">
+                                    <label>Prioritat</label>
+                                    <select name="feature_priority[]" class="priority-select">
+                                        <option value="must">Must-have (MVP)</option>
+                                        <option value="should">Should-have</option>
+                                        <option value="nice">Nice-to-have</option>
+                                    </select>
+                                </div>
+                                <div class="input-wrapper full-width">
+                                    <label>User Story</label>
+                                    <div class="user-story">
+                                        <span>Als</span>
+                                        <input type="text" name="feature_user[]" placeholder="[Nutzertyp]">
+                                        <span>mochte ich</span>
+                                        <input type="text" name="feature_action[]" placeholder="[Aktion]">
+                                        <span>, damit</span>
+                                        <input type="text" name="feature_benefit[]" placeholder="[Nutzen]">
+                                    </div>
+                                </div>
+                                <div class="input-wrapper full-width">
+                                    <label>Akzeptanzkriterien</label>
+                                    <textarea name="feature_criteria[]" rows="2" placeholder="Wann ist dieses Feature erfolgreich umgesetzt?"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addFeature()">+ Weiteres Feature hinzufugen</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">19. Benotigen Nutzer einen Account/Login?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="accountRequired" value="required" required>
+                            <span class="radio-mark"></span>
+                            Ja, verpflichtend
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accountRequired" value="optional">
+                            <span class="radio-mark"></span>
+                            Ja, optional
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accountRequired" value="none">
+                            <span class="radio-mark"></span>
+                            Nein, komplett offentlich
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group conditional" data-condition="accountRequired" data-values="required,optional">
+                    <label>20. Welche Authentifizierungsmethoden?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="authMethods[]" value="email">
+                            <span class="checkmark"></span>
+                            E-Mail/Passwort
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="authMethods[]" value="social">
+                            <span class="checkmark"></span>
+                            Social Login (Google, Facebook, Apple, LinkedIn)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="authMethods[]" value="sso">
+                            <span class="checkmark"></span>
+                            SSO (Single Sign-On)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="authMethods[]" value="2fa">
+                            <span class="checkmark"></span>
+                            2-Faktor-Authentifizierung erforderlich
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="authMethods[]" value="magic_link">
+                            <span class="checkmark"></span>
+                            Magic Link (passwortlos)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="authMethods[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="authMethodsOther" class="inline-input" placeholder="Bitte angeben">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">21. Gibt es verschiedene Nutzerrollen mit unterschiedlichen Rechten?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="hasRoles" value="no" required>
+                            <span class="radio-mark"></span>
+                            Nein, alle haben gleiche Rechte
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hasRoles" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div id="roles" class="dynamic-list conditional-inline" data-condition="hasRoles" data-values="yes">
+                        <div class="role-entry">
+                            <input type="text" name="role_name[]" placeholder="Rollenname">
+                            <input type="text" name="role_permissions[]" placeholder="Berechtigungen">
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add conditional-inline" data-condition="hasRoles" data-values="yes" onclick="addRole()">+ Weitere Rolle hinzufugen</button>
+                </div>
+
+                <div class="form-group">
+                    <label>22. Benotigt die App Benachrichtigungen?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="notifications[]" value="push">
+                            <span class="checkmark"></span>
+                            Push-Notifications (Mobile)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="notifications[]" value="email">
+                            <span class="checkmark"></span>
+                            E-Mail-Benachrichtigungen
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="notifications[]" value="inapp">
+                            <span class="checkmark"></span>
+                            In-App-Notifications
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="notifications[]" value="sms">
+                            <span class="checkmark"></span>
+                            SMS
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="notifications[]" value="none">
+                            <span class="checkmark"></span>
+                            Keine
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="notifications[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="notificationsOther" class="inline-input" placeholder="Bitte angeben">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>23. Mussen Nutzer Daten hochladen/importieren konnen?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="canUpload" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="canUpload" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="checkbox-group conditional-inline" data-condition="canUpload" data-values="yes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uploadFormats[]" value="csv">
+                            <span class="checkmark"></span>
+                            CSV
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uploadFormats[]" value="excel">
+                            <span class="checkmark"></span>
+                            Excel
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uploadFormats[]" value="pdf">
+                            <span class="checkmark"></span>
+                            PDF
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uploadFormats[]" value="images">
+                            <span class="checkmark"></span>
+                            Bilder
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uploadFormats[]" value="videos">
+                            <span class="checkmark"></span>
+                            Videos
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uploadFormats[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="uploadFormatsOther" class="inline-input" placeholder="Formate">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>24. Mussen Nutzer Daten exportieren/herunterladen konnen?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="canExport" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="canExport" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="checkbox-group conditional-inline" data-condition="canExport" data-values="yes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exportFormats[]" value="csv">
+                            <span class="checkmark"></span>
+                            CSV
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exportFormats[]" value="excel">
+                            <span class="checkmark"></span>
+                            Excel
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exportFormats[]" value="pdf">
+                            <span class="checkmark"></span>
+                            PDF
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exportFormats[]" value="json">
+                            <span class="checkmark"></span>
+                            JSON
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exportFormats[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="exportFormatsOther" class="inline-input" placeholder="Formate">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>25. Benotigt die App eine Suchfunktion?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="searchFunction" value="none">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="searchFunction" value="simple">
+                            <span class="radio-mark"></span>
+                            Ja, einfache Textsuche
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="searchFunction" value="advanced">
+                            <span class="radio-mark"></span>
+                            Ja, erweiterte Suche mit Filtern
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="searchFunction" value="autocomplete">
+                            <span class="radio-mark"></span>
+                            Ja, mit Autovervollstandigung/Suggestions
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>26. Soll die App offline funktionieren?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="offlineCapability" value="none">
+                            <span class="radio-mark"></span>
+                            Nein, Internet erforderlich
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="offlineCapability" value="partial">
+                            <span class="radio-mark"></span>
+                            Teilweise offline-fahig
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="offlineCapability" value="full">
+                            <span class="radio-mark"></span>
+                            Ja, vollstandig offline nutzbar
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEIL 5: Technische Anforderungen -->
+            <section class="form-section" data-section="5">
+                <div class="section-header">
+                    <span class="section-number">05</span>
+                    <h2>Technische Anforderungen</h2>
+                    <p class="section-description">Plattformen, Performance und Integrationen</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">27. Auf welchen Plattformen soll die App laufen?</label>
+                    <div class="checkbox-group platform-grid">
+                        <label class="checkbox-label platform-item">
+                            <input type="checkbox" name="platforms[]" value="web">
+                            <span class="checkmark"></span>
+                            <div class="platform-icon">🌐</div>
+                            Web (Browser)
+                        </label>
+                        <label class="checkbox-label platform-item">
+                            <input type="checkbox" name="platforms[]" value="ios">
+                            <span class="checkmark"></span>
+                            <div class="platform-icon">📱</div>
+                            iOS (iPhone/iPad)
+                        </label>
+                        <label class="checkbox-label platform-item">
+                            <input type="checkbox" name="platforms[]" value="android">
+                            <span class="checkmark"></span>
+                            <div class="platform-icon">🤖</div>
+                            Android
+                        </label>
+                        <label class="checkbox-label platform-item">
+                            <input type="checkbox" name="platforms[]" value="windows">
+                            <span class="checkmark"></span>
+                            <div class="platform-icon">🖥️</div>
+                            Desktop (Windows)
+                        </label>
+                        <label class="checkbox-label platform-item">
+                            <input type="checkbox" name="platforms[]" value="macos">
+                            <span class="checkmark"></span>
+                            <div class="platform-icon">🍎</div>
+                            Desktop (macOS)
+                        </label>
+                        <label class="checkbox-label platform-item">
+                            <input type="checkbox" name="platforms[]" value="linux">
+                            <span class="checkmark"></span>
+                            <div class="platform-icon">🐧</div>
+                            Desktop (Linux)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group conditional" data-condition="platforms[]" data-values="web">
+                    <label>28. Fur Web: Welche Browser mussen unterstutzt werden?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="browsers[]" value="chrome">
+                            <span class="checkmark"></span>
+                            Chrome
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="browsers[]" value="firefox">
+                            <span class="checkmark"></span>
+                            Firefox
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="browsers[]" value="safari">
+                            <span class="checkmark"></span>
+                            Safari
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="browsers[]" value="edge">
+                            <span class="checkmark"></span>
+                            Edge
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="browsers[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="browsersOther" class="inline-input" placeholder="Browser">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">29. Wie viele gleichzeitige Nutzer erwarten Sie?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="concurrentUsers" value="<100" required>
+                            <span class="radio-mark"></span>
+                            &lt; 100
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="concurrentUsers" value="100-1000">
+                            <span class="radio-mark"></span>
+                            100 - 1.000
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="concurrentUsers" value="1000-10000">
+                            <span class="radio-mark"></span>
+                            1.000 - 10.000
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="concurrentUsers" value="10000-100000">
+                            <span class="radio-mark"></span>
+                            10.000 - 100.000
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="concurrentUsers" value=">100000">
+                            <span class="radio-mark"></span>
+                            &gt; 100.000
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>30. Gibt es Performance-Anforderungen?</label>
+                    <div class="input-grid">
+                        <div class="input-wrapper">
+                            <label for="maxLoadTime">Maximale Ladezeit (Sekunden)</label>
+                            <input type="number" id="maxLoadTime" name="maxLoadTime" step="0.1" min="0" placeholder="z.B. 3">
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="maxResponseTime">Maximale Response-Zeit (Sekunden)</label>
+                            <input type="number" id="maxResponseTime" name="maxResponseTime" step="0.1" min="0" placeholder="z.B. 1">
+                        </div>
+                        <div class="input-wrapper full-width">
+                            <label for="otherPerformance">Sonstige Anforderungen</label>
+                            <input type="text" id="otherPerformance" name="otherPerformance" placeholder="z.B. 99.9% Uptime">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>31. Muss die App mit anderen Systemen integriert werden?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="hasIntegrations" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hasIntegrations" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div id="integrations" class="dynamic-list conditional-inline" data-condition="hasIntegrations" data-values="yes">
+                        <div class="integration-entry">
+                            <input type="text" name="integration_system[]" placeholder="System/API">
+                            <input type="text" name="integration_purpose[]" placeholder="Zweck der Integration">
+                            <select name="integration_flow[]">
+                                <option value="bidirectional">Bidirektional</option>
+                                <option value="import">Nur Import</option>
+                                <option value="export">Nur Export</option>
+                            </select>
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add conditional-inline" data-condition="hasIntegrations" data-values="yes" onclick="addIntegration()">+ Weitere Integration hinzufugen</button>
+                </div>
+
+                <div class="form-group">
+                    <label>32. Benotigen Sie ein Admin-Dashboard?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="needsAdmin" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="needsAdmin" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="conditional-inline" data-condition="needsAdmin" data-values="yes">
+                        <textarea name="adminFeatures" rows="2" placeholder="Was sollte administrierbar sein?"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>33. Benotigt die App ein CMS (Content Management)?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="needsCMS" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="needsCMS" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="checkbox-group conditional-inline" data-condition="needsCMS" data-values="yes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="cmsFeatures[]" value="blog">
+                            <span class="checkmark"></span>
+                            Blog
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="cmsFeatures[]" value="faqs">
+                            <span class="checkmark"></span>
+                            FAQs
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="cmsFeatures[]" value="landingpages">
+                            <span class="checkmark"></span>
+                            Landing Pages
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="cmsFeatures[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="cmsFeaturesOther" class="inline-input" placeholder="Was?">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>34. Werden Zahlungen verarbeitet?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="hasPayments" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hasPayments" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="checkbox-group conditional-inline" data-condition="hasPayments" data-values="yes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="paymentProviders[]" value="stripe">
+                            <span class="checkmark"></span>
+                            Stripe
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="paymentProviders[]" value="paypal">
+                            <span class="checkmark"></span>
+                            PayPal
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="paymentProviders[]" value="mollie">
+                            <span class="checkmark"></span>
+                            Mollie
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="paymentProviders[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="paymentProvidersOther" class="inline-input" placeholder="Provider">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>35. Welches Preismodell?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="pricingModel[]" value="free">
+                            <span class="checkmark"></span>
+                            Kostenlos
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="pricingModel[]" value="onetime">
+                            <span class="checkmark"></span>
+                            Einmalzahlung
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="pricingModel[]" value="subscription">
+                            <span class="checkmark"></span>
+                            Abo-Modell (monatlich/jahrlich)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="pricingModel[]" value="freemium">
+                            <span class="checkmark"></span>
+                            Freemium
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="pricingModel[]" value="payperuse">
+                            <span class="checkmark"></span>
+                            Pay-per-Use
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="pricingModel[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="pricingModelOther" class="inline-input" placeholder="Modell">
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEIL 6: Design & User Experience -->
+            <section class="form-section" data-section="6">
+                <div class="section-header">
+                    <span class="section-number">06</span>
+                    <h2>Design & User Experience</h2>
+                    <p class="section-description">Visuelle Gestaltung und Nutzererfahrung</p>
+                </div>
+
+                <div class="form-group">
+                    <label>36. Haben Sie bereits ein Corporate Design/Brand Guidelines?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="hasBrandGuidelines" value="yes_full">
+                            <span class="radio-mark"></span>
+                            Ja, vollstandig (bitte hochladen/verlinken)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hasBrandGuidelines" value="yes_partial">
+                            <span class="radio-mark"></span>
+                            Teilweise (Logo, Farben vorhanden)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hasBrandGuidelines" value="no">
+                            <span class="radio-mark"></span>
+                            Nein, brauchen wir noch
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group conditional" data-condition="hasBrandGuidelines" data-values="yes_full,yes_partial">
+                    <label>37. Brand Assets bereitstellen</label>
+                    <div class="input-grid">
+                        <div class="input-wrapper">
+                            <label>Logo URL/Upload</label>
+                            <input type="text" name="brandLogo" placeholder="URL oder Dateiname">
+                        </div>
+                        <div class="input-wrapper">
+                            <label>Farben (Hex-Codes)</label>
+                            <input type="text" name="brandColors" placeholder="z.B. #2563eb, #1e40af">
+                        </div>
+                        <div class="input-wrapper">
+                            <label>Schriftarten</label>
+                            <input type="text" name="brandFonts" placeholder="z.B. Inter, Roboto">
+                        </div>
+                        <div class="input-wrapper">
+                            <label>Style Guide URL</label>
+                            <input type="text" name="styleGuideUrl" placeholder="URL zum Style Guide">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>38. Gibt es Design-Inspirationen? (Apps/Websites die Ihnen gefallen)</label>
+                    <div id="inspirations" class="dynamic-list">
+                        <div class="inspiration-entry">
+                            <input type="url" name="inspirations[]" placeholder="https://example.com">
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addInspiration()">+ Weitere Inspiration hinzufugen</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">39. Welcher Design-Stil passt am besten?</label>
+                    <div class="style-grid">
+                        <label class="style-option">
+                            <input type="radio" name="designStyle" value="minimalist" required>
+                            <div class="style-card">
+                                <span class="style-icon">◯</span>
+                                <span class="style-name">Minimalistisch/Clean</span>
+                            </div>
+                        </label>
+                        <label class="style-option">
+                            <input type="radio" name="designStyle" value="modern">
+                            <div class="style-card">
+                                <span class="style-icon">◆</span>
+                                <span class="style-name">Modern/Trendy</span>
+                            </div>
+                        </label>
+                        <label class="style-option">
+                            <input type="radio" name="designStyle" value="corporate">
+                            <div class="style-card">
+                                <span class="style-icon">▣</span>
+                                <span class="style-name">Corporate/Professionell</span>
+                            </div>
+                        </label>
+                        <label class="style-option">
+                            <input type="radio" name="designStyle" value="playful">
+                            <div class="style-card">
+                                <span class="style-icon">★</span>
+                                <span class="style-name">Spielerisch/Kreativ</span>
+                            </div>
+                        </label>
+                        <label class="style-option">
+                            <input type="radio" name="designStyle" value="technical">
+                            <div class="style-card">
+                                <span class="style-icon">⚙</span>
+                                <span class="style-name">Technisch/Funktional</span>
+                            </div>
+                        </label>
+                        <label class="style-option">
+                            <input type="radio" name="designStyle" value="luxury">
+                            <div class="style-card">
+                                <span class="style-icon">♦</span>
+                                <span class="style-name">Luxurios/Premium</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>40. Barrierefreiheit (Accessibility): Welche Standards?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="accessibilityStandard" value="wcag_a">
+                            <span class="radio-mark"></span>
+                            WCAG 2.1 Level A
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accessibilityStandard" value="wcag_aa">
+                            <span class="radio-mark"></span>
+                            WCAG 2.1 Level AA
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accessibilityStandard" value="wcag_aaa">
+                            <span class="radio-mark"></span>
+                            WCAG 2.1 Level AAA
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accessibilityStandard" value="none">
+                            <span class="radio-mark"></span>
+                            Keine speziellen Anforderungen
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="accessibilityStandard" value="unknown">
+                            <span class="radio-mark"></span>
+                            Weiss nicht
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">41. Muss die App mehrsprachig sein?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="multilingual" value="german_only" required>
+                            <span class="radio-mark"></span>
+                            Nein, nur Deutsch
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="multilingual" value="english_only">
+                            <span class="radio-mark"></span>
+                            Nein, nur Englisch
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="multilingual" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja, Sprachen:
+                            <input type="text" name="languages" class="inline-input" placeholder="z.B. DE, EN, FR">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>42. Gibt es spezielle UX-Anforderungen?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uxFeatures[]" value="onboarding">
+                            <span class="checkmark"></span>
+                            Onboarding/Tutorial fur neue Nutzer
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uxFeatures[]" value="guided_tours">
+                            <span class="checkmark"></span>
+                            Guided Tours
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uxFeatures[]" value="tooltips">
+                            <span class="checkmark"></span>
+                            Tooltips/Hilfetexte
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uxFeatures[]" value="video_tutorials">
+                            <span class="checkmark"></span>
+                            Video-Tutorials
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uxFeatures[]" value="live_chat">
+                            <span class="checkmark"></span>
+                            Live-Chat-Support
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uxFeatures[]" value="help_center">
+                            <span class="checkmark"></span>
+                            Help Center/FAQ
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="uxFeatures[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="uxFeaturesOther" class="inline-input" placeholder="Bitte angeben">
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEIL 7: Datenschutz & Compliance -->
+            <section class="form-section" data-section="7">
+                <div class="section-header">
+                    <span class="section-number">07</span>
+                    <h2>Datenschutz & Compliance</h2>
+                    <p class="section-description">Rechtliche Anforderungen und Datensicherheit</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">43. Wo werden Ihre Nutzer hauptsachlich sein?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="userLocations[]" value="germany">
+                            <span class="checkmark"></span>
+                            Deutschland
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="userLocations[]" value="eu">
+                            <span class="checkmark"></span>
+                            EU
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="userLocations[]" value="usa">
+                            <span class="checkmark"></span>
+                            USA
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="userLocations[]" value="worldwide">
+                            <span class="checkmark"></span>
+                            Weltweit
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="userLocations[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="userLocationsOther" class="inline-input" placeholder="Regionen">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>44. Welche Compliance-Anforderungen gelten?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="compliance[]" value="dsgvo">
+                            <span class="checkmark"></span>
+                            DSGVO (EU)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="compliance[]" value="gdpr_uk">
+                            <span class="checkmark"></span>
+                            GDPR (UK)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="compliance[]" value="ccpa">
+                            <span class="checkmark"></span>
+                            CCPA (California)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="compliance[]" value="hipaa">
+                            <span class="checkmark"></span>
+                            HIPAA (Healthcare USA)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="compliance[]" value="industry">
+                            <span class="checkmark"></span>
+                            Branchenspezifisch:
+                            <input type="text" name="complianceIndustry" class="inline-input" placeholder="Welche?">
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="compliance[]" value="none">
+                            <span class="checkmark"></span>
+                            Keine besonderen
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="compliance[]" value="unknown">
+                            <span class="checkmark"></span>
+                            Weiss nicht
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>45. Benotigen Sie ein Cookie-Banner/Consent Management?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="cookieBanner" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="cookieBanner" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="cookieBanner" value="unknown">
+                            <span class="radio-mark"></span>
+                            Weiss nicht
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>46. Wo sollen die Daten gehostet werden?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="dataHosting" value="germany">
+                            <span class="radio-mark"></span>
+                            Deutschland
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="dataHosting" value="eu">
+                            <span class="radio-mark"></span>
+                            EU
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="dataHosting" value="usa">
+                            <span class="radio-mark"></span>
+                            USA
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="dataHosting" value="global">
+                            <span class="radio-mark"></span>
+                            Weltweit verteilt
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="dataHosting" value="none">
+                            <span class="radio-mark"></span>
+                            Keine Praferenz
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>47. Werden sensible/personenbezogene Daten verarbeitet?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="sensitiveData" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="sensitiveData" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="checkbox-group conditional-inline" data-condition="sensitiveData" data-values="yes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sensitiveDataTypes[]" value="health">
+                            <span class="checkmark"></span>
+                            Gesundheitsdaten
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sensitiveDataTypes[]" value="financial">
+                            <span class="checkmark"></span>
+                            Finanzdaten
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sensitiveDataTypes[]" value="children">
+                            <span class="checkmark"></span>
+                            Kinder-Daten
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="sensitiveDataTypes[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="sensitiveDataOther" class="inline-input" placeholder="Welche?">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>48. Benotigen Sie verschlusselte Datenubertragung/-speicherung?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="encryption" value="required">
+                            <span class="radio-mark"></span>
+                            Ja, zwingend
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="encryption" value="nice">
+                            <span class="radio-mark"></span>
+                            Nice-to-have
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="encryption" value="none">
+                            <span class="radio-mark"></span>
+                            Nicht erforderlich
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEIL 8: Analytics & Tracking -->
+            <section class="form-section" data-section="8">
+                <div class="section-header">
+                    <span class="section-number">08</span>
+                    <h2>Analytics & Tracking</h2>
+                    <p class="section-description">Messung und Analyse des Nutzerverhaltens</p>
+                </div>
+
+                <div class="form-group">
+                    <label>49. Welche Analytics-Tools sollen eingebunden werden?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="analyticsTools[]" value="google_analytics">
+                            <span class="checkmark"></span>
+                            Google Analytics
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="analyticsTools[]" value="matomo">
+                            <span class="checkmark"></span>
+                            Matomo
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="analyticsTools[]" value="etracker">
+                            <span class="checkmark"></span>
+                            etracker
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="analyticsTools[]" value="mixpanel">
+                            <span class="checkmark"></span>
+                            Mixpanel
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="analyticsTools[]" value="amplitude">
+                            <span class="checkmark"></span>
+                            Amplitude
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="analyticsTools[]" value="hotjar">
+                            <span class="checkmark"></span>
+                            Hotjar/Heatmaps
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="analyticsTools[]" value="none">
+                            <span class="checkmark"></span>
+                            Keine
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="analyticsTools[]" value="other">
+                            <span class="checkmark"></span>
+                            Sonstiges:
+                            <input type="text" name="analyticsToolsOther" class="inline-input" placeholder="Tool">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>50. Welche Events/Aktionen sollen getrackt werden?</label>
+                    <div id="trackingEvents" class="dynamic-list">
+                        <div class="event-entry">
+                            <input type="text" name="trackingEvents[]" placeholder="z.B. Button Click, Form Submit, Page View">
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addTrackingEvent()">+ Weiteres Event hinzufugen</button>
+                </div>
+
+                <div class="form-group">
+                    <label>51. Benotigen Sie A/B-Testing-Funktionalitat?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="abTesting" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="abTesting" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="abTesting" value="later">
+                            <span class="radio-mark"></span>
+                            Vielleicht spater
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEIL 9: Support & Wartung -->
+            <section class="form-section" data-section="9">
+                <div class="section-header">
+                    <span class="section-number">09</span>
+                    <h2>Support & Wartung</h2>
+                    <p class="section-description">Betreuung nach dem Launch</p>
+                </div>
+
+                <div class="form-group">
+                    <label>52. Wer ubernimmt den User-Support nach Launch?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="supportTeam" value="internal">
+                            <span class="radio-mark"></span>
+                            Internes Team
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="supportTeam" value="external">
+                            <span class="radio-mark"></span>
+                            Externe Agentur
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="supportTeam" value="hybrid">
+                            <span class="radio-mark"></span>
+                            Kombination
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="supportTeam" value="unclear">
+                            <span class="radio-mark"></span>
+                            Noch unklar
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>53. Welche Support-Kanale sollen angeboten werden?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="supportChannels[]" value="email">
+                            <span class="checkmark"></span>
+                            E-Mail
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="supportChannels[]" value="live_chat">
+                            <span class="checkmark"></span>
+                            Live-Chat
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="supportChannels[]" value="phone">
+                            <span class="checkmark"></span>
+                            Telefon
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="supportChannels[]" value="ticket">
+                            <span class="checkmark"></span>
+                            Ticket-System
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="supportChannels[]" value="community">
+                            <span class="checkmark"></span>
+                            Community/Forum
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="supportChannels[]" value="social">
+                            <span class="checkmark"></span>
+                            Social Media
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>54. Benotigen Sie ein Bug-Tracking/Feedback-System?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="bugTracking" value="integrated">
+                            <span class="radio-mark"></span>
+                            Ja, integriert in die App
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="bugTracking" value="external">
+                            <span class="radio-mark"></span>
+                            Ja, externes Tool
+                            <input type="text" name="bugTrackingTool" class="inline-input" placeholder="Welches?">
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="bugTracking" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>55. Wie haufig sind Updates/neue Features geplant?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="updateFrequency" value="weekly">
+                            <span class="radio-mark"></span>
+                            Wochentlich
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="updateFrequency" value="monthly">
+                            <span class="radio-mark"></span>
+                            Monatlich
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="updateFrequency" value="quarterly">
+                            <span class="radio-mark"></span>
+                            Quartalsweise
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="updateFrequency" value="asneeded">
+                            <span class="radio-mark"></span>
+                            Nach Bedarf
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="updateFrequency" value="unclear">
+                            <span class="radio-mark"></span>
+                            Noch unklar
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEIL 10: Budget & Ressourcen -->
+            <section class="form-section" data-section="10">
+                <div class="section-header">
+                    <span class="section-number">10</span>
+                    <h2>Budget & Ressourcen</h2>
+                    <p class="section-description">Finanzierung und Teamaufstellung</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">56. Was ist Ihr Budget fur die Entwicklung?</label>
+                    <div class="radio-group budget-options">
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value="<10000" required>
+                            <span class="radio-mark"></span>
+                            &lt; 10.000 EUR
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value="10000-25000">
+                            <span class="radio-mark"></span>
+                            10.000 - 25.000 EUR
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value="25000-50000">
+                            <span class="radio-mark"></span>
+                            25.000 - 50.000 EUR
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value="50000-100000">
+                            <span class="radio-mark"></span>
+                            50.000 - 100.000 EUR
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value=">100000">
+                            <span class="radio-mark"></span>
+                            &gt; 100.000 EUR
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="budget" value="undefined">
+                            <span class="radio-mark"></span>
+                            Noch nicht definiert
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>57. Haben Sie bereits ein Entwicklungsteam?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="devTeam" value="internal">
+                            <span class="radio-mark"></span>
+                            Ja, intern
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="devTeam" value="external">
+                            <span class="radio-mark"></span>
+                            Ja, externe Agentur
+                            <input type="text" name="devTeamAgency" class="inline-input" placeholder="Name">
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="devTeam" value="searching">
+                            <span class="radio-mark"></span>
+                            Nein, suchen noch
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="devTeam" value="hybrid">
+                            <span class="radio-mark"></span>
+                            Hybrid
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>58. Haben Sie technische Ressourcen/Skills im Team?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="teamSkills[]" value="frontend">
+                            <span class="checkmark"></span>
+                            Ja, Frontend-Entwicklung
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="teamSkills[]" value="backend">
+                            <span class="checkmark"></span>
+                            Ja, Backend-Entwicklung
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="teamSkills[]" value="uxui">
+                            <span class="checkmark"></span>
+                            Ja, UX/UI Design
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="teamSkills[]" value="devops">
+                            <span class="checkmark"></span>
+                            Ja, DevOps
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="teamSkills[]" value="qa">
+                            <span class="checkmark"></span>
+                            Ja, QA/Testing
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="teamSkills[]" value="none">
+                            <span class="checkmark"></span>
+                            Nein, alles extern
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEIL 11: Risiken & Abhangigkeiten -->
+            <section class="form-section" data-section="11">
+                <div class="section-header">
+                    <span class="section-number">11</span>
+                    <h2>Risiken & Abhangigkeiten</h2>
+                    <p class="section-description">Potenzielle Herausforderungen identifizieren</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="technicalRisks">59. Gibt es bekannte technische Risiken oder Herausforderungen?</label>
+                    <textarea id="technicalRisks" name="technicalRisks" rows="3" placeholder="z.B. komplexe Integrationen, unbekannte Technologien, Performance-Anforderungen..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>60. Ist das Projekt abhangig von Drittanbietern?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="hasThirdPartyDeps" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hasThirdPartyDeps" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="conditional-inline" data-condition="hasThirdPartyDeps" data-values="yes">
+                        <textarea name="thirdPartyDeps" rows="2" placeholder="Von wem/was ist das Projekt abhangig?"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="legalConstraints">61. Gibt es rechtliche/vertragliche Einschrankungen?</label>
+                    <textarea id="legalConstraints" name="legalConstraints" rows="3" placeholder="z.B. Lizenzvereinbarungen, NDAs, Patente..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectRisks">62. Was konnte das Projekt gefahrden?</label>
+                    <textarea id="projectRisks" name="projectRisks" rows="3" placeholder="z.B. Ressourcenmangel, Timeline-Druck, fehlende Entscheidungen..."></textarea>
+                </div>
+            </section>
+
+            <!-- TEIL 12: Post-Launch -->
+            <section class="form-section" data-section="12">
+                <div class="section-header">
+                    <span class="section-number">12</span>
+                    <h2>Post-Launch</h2>
+                    <p class="section-description">Planung nach dem Go-Live</p>
+                </div>
+
+                <div class="form-group">
+                    <label>63. Was ist Ihre Wachstumsstrategie nach Launch?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="growthStrategy[]" value="organic">
+                            <span class="checkmark"></span>
+                            Organisches Wachstum
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="growthStrategy[]" value="paid">
+                            <span class="checkmark"></span>
+                            Paid Marketing (Google Ads, Social Ads)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="growthStrategy[]" value="content">
+                            <span class="checkmark"></span>
+                            Content Marketing / SEO
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="growthStrategy[]" value="partnerships">
+                            <span class="checkmark"></span>
+                            Partnerships
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="growthStrategy[]" value="sales">
+                            <span class="checkmark"></span>
+                            Sales Team
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="growthStrategy[]" value="undefined">
+                            <span class="checkmark"></span>
+                            Noch nicht definiert
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="futureFeatures">64. Welche Features sind fur Version 2.0 geplant?</label>
+                    <textarea id="futureFeatures" name="futureFeatures" rows="4" placeholder="Liste der geplanten Features fur zukunftige Versionen..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="scalingStrategy">65. Wie soll die App skalieren?</label>
+                    <textarea id="scalingStrategy" name="scalingStrategy" rows="3" placeholder="Technische und geschaftliche Skalierungsstrategie..."></textarea>
+                </div>
+            </section>
+
+            <!-- TEIL 13: Zusatzliche Informationen -->
+            <section class="form-section" data-section="13">
+                <div class="section-header">
+                    <span class="section-number">13</span>
+                    <h2>Zusatzliche Informationen</h2>
+                    <p class="section-description">Abschliessende Angaben</p>
+                </div>
+
+                <div class="form-group">
+                    <label>66. Gibt es bereits Prototypen, Mockups oder Wireframes?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="hasPrototypes" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hasPrototypes" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="conditional-inline" data-condition="hasPrototypes" data-values="yes">
+                        <input type="text" name="prototypesUrl" placeholder="URL oder Dateiname">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>67. Gibt es bestehende User Research oder Market Research?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="hasResearch" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hasResearch" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="conditional-inline" data-condition="hasResearch" data-values="yes">
+                        <input type="text" name="researchUrl" placeholder="URL oder Dateiname">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>68. Haben Sie bereits Nutzer/Beta-Tester?</label>
+                    <div class="radio-group inline">
+                        <label class="radio-label">
+                            <input type="radio" name="hasBetaTesters" value="no">
+                            <span class="radio-mark"></span>
+                            Nein
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hasBetaTesters" value="yes">
+                            <span class="radio-mark"></span>
+                            Ja
+                        </label>
+                    </div>
+                    <div class="conditional-inline" data-condition="hasBetaTesters" data-values="yes">
+                        <input type="number" name="betaTesterCount" placeholder="Wie viele?">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">69. Sonstige wichtige Informationen, die wir wissen sollten?</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="5" placeholder="Alles, was Sie uns sonst noch mitteilen mochten..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>70. Wie haben Sie von uns gehort?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="referralSource" value="google">
+                            <span class="radio-mark"></span>
+                            Google
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="referralSource" value="referral">
+                            <span class="radio-mark"></span>
+                            Empfehlung
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="referralSource" value="social">
+                            <span class="radio-mark"></span>
+                            Social Media
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="referralSource" value="event">
+                            <span class="radio-mark"></span>
+                            Event/Messe
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="referralSource" value="other">
+                            <span class="radio-mark"></span>
+                            Sonstiges:
+                            <input type="text" name="referralSourceOther" class="inline-input" placeholder="Wie?">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group highlight-box">
+                    <label for="mostImportant" class="required">71. Was ist fur Sie das Wichtigste an diesem Projekt?</label>
+                    <textarea id="mostImportant" name="mostImportant" required rows="4" placeholder="Was muss unbedingt gelingen?"></textarea>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="form-navigation">
+                <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeSection(-1)" disabled>
+                    Zuruck
+                </button>
+                <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeSection(1)">
+                    Weiter
+                </button>
+                <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                    Fragebogen absenden
+                </button>
+            </div>
+        </form>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="success-message" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h2>Vielen Dank fur Ihre Antworten!</h2>
+            <p>Wir melden uns innerhalb von 2-3 Werktagen mit einem detaillierten PRD-Entwurf.</p>
+            <button type="button" class="btn btn-primary" onclick="downloadJSON()">Daten als JSON herunterladen</button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="survey-footer">
+            <p>&copy; 2026 Digitale Dinge GmbH | <a href="https://digitaledin.ge/impressum.html">Impressum</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

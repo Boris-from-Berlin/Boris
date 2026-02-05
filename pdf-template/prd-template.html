@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Requirements Document - {{PROJECT_TITLE}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* PDF Template Styles */
+        :root {
+            --color-primary: #2563eb;
+            --color-primary-dark: #1e40af;
+            --color-secondary: #64748b;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-error: #ef4444;
+            --color-background: #f8fafc;
+            --color-surface: #ffffff;
+            --color-text: #1e293b;
+            --color-text-secondary: #64748b;
+            --color-border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 10pt;
+            line-height: 1.6;
+            color: var(--color-text);
+            background: white;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            page-break-after: always;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 40px;
+        }
+
+        .cover-logo {
+            font-size: 24pt;
+            font-weight: 700;
+            margin-bottom: 60px;
+        }
+
+        .cover-logo .accent {
+            color: var(--color-primary);
+        }
+
+        .cover-title {
+            font-size: 32pt;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 20px;
+        }
+
+        .cover-subtitle {
+            font-size: 18pt;
+            color: var(--color-primary);
+            margin-bottom: 40px;
+        }
+
+        .cover-project-name {
+            font-size: 24pt;
+            font-weight: 600;
+            color: var(--color-text);
+            padding: 20px 40px;
+            border: 3px solid var(--color-primary);
+            border-radius: 8px;
+            margin-bottom: 60px;
+        }
+
+        .cover-meta {
+            font-size: 10pt;
+            color: var(--color-text-secondary);
+        }
+
+        .cover-meta p {
+            margin: 5px 0;
+        }
+
+        /* Document Header */
+        .doc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-border);
+            margin-bottom: 30px;
+        }
+
+        .doc-header-logo {
+            font-size: 14pt;
+            font-weight: 700;
+        }
+
+        .doc-header-logo .accent {
+            color: var(--color-primary);
+        }
+
+        .doc-header-info {
+            text-align: right;
+            font-size: 9pt;
+            color: var(--color-text-secondary);
+        }
+
+        /* Table of Contents */
+        .toc {
+            page-break-after: always;
+        }
+
+        .toc h2 {
+            font-size: 18pt;
+            margin-bottom: 30px;
+            color: var(--color-text);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dotted var(--color-border);
+        }
+
+        .toc-item a {
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .toc-number {
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .section-number {
+            font-size: 24pt;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-right: 15px;
+            min-width: 50px;
+        }
+
+        .section-title {
+            font-size: 16pt;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        h3 {
+            font-size: 12pt;
+            font-weight: 600;
+            color: var(--color-text);
+            margin: 20px 0 10px 0;
+            padding-left: 10px;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        h4 {
+            font-size: 10pt;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            margin: 15px 0 8px 0;
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: var(--color-background);
+            border-left: 4px solid var(--color-primary);
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box.highlight {
+            background: rgba(37, 99, 235, 0.1);
+            border-left-color: var(--color-primary);
+        }
+
+        .info-box.warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-left-color: var(--color-warning);
+        }
+
+        .info-box.success {
+            background: rgba(16, 185, 129, 0.1);
+            border-left-color: var(--color-success);
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Data Grid */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .data-item {
+            background: var(--color-background);
+            padding: 12px 15px;
+            border-radius: 6px;
+        }
+
+        .data-label {
+            font-size: 9pt;
+            color: var(--color-text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .data-value {
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 9pt;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        th {
+            background: var(--color-background);
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        tr:hover {
+            background: rgba(37, 99, 235, 0.02);
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: var(--color-background);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+
+        .feature-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .feature-name {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .feature-priority {
+            font-size: 8pt;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .priority-must {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--color-error);
+        }
+
+        .priority-should {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--color-warning);
+        }
+
+        .priority-nice {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-success);
+        }
+
+        .feature-description {
+            color: var(--color-text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .user-story {
+            font-style: italic;
+            color: var(--color-text-secondary);
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        /* Persona Cards */
+        .persona-card {
+            background: var(--color-background);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+
+        .persona-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .persona-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18pt;
+            margin-right: 15px;
+        }
+
+        .persona-name {
+            font-weight: 600;
+            font-size: 12pt;
+        }
+
+        .persona-role {
+            color: var(--color-text-secondary);
+            font-size: 9pt;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .kpi-card {
+            background: var(--color-background);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .kpi-value {
+            font-size: 18pt;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .kpi-name {
+            font-size: 9pt;
+            color: var(--color-text-secondary);
+            margin-top: 5px;
+        }
+
+        /* Tags */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .tag {
+            font-size: 9pt;
+            padding: 4px 10px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--color-primary);
+            border-radius: 4px;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .timeline-marker {
+            width: 12px;
+            height: 12px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            margin-right: 15px;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .timeline-date {
+            font-size: 9pt;
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .page-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 15mm;
+            font-size: 8pt;
+            color: var(--color-text-secondary);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Utility Classes */
+        .text-muted {
+            color: var(--color-text-secondary);
+        }
+
+        .text-primary {
+            color: var(--color-primary);
+        }
+
+        .text-small {
+            font-size: 9pt;
+        }
+
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: 10px; }
+        .mb-2 { margin-bottom: 20px; }
+
+        .page-break {
+            page-break-after: always;
+        }
+
+        /* Print adjustments */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <div class="cover-logo">
+            Digitale<span class="accent">Dinge</span>
+        </div>
+        <h1 class="cover-title">Product Requirements Document</h1>
+        <p class="cover-subtitle">Application Development</p>
+        <div class="cover-project-name">{{PROJECT_TITLE}}</div>
+        <div class="cover-meta">
+            <p><strong>Kunde:</strong> {{CONTACT_NAME}}</p>
+            <p><strong>Version:</strong> 1.0</p>
+            <p><strong>Datum:</strong> {{DOCUMENT_DATE}}</p>
+            <p><strong>Erstellt von:</strong> Digitale Dinge GmbH</p>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+        <h2>Inhaltsverzeichnis</h2>
+        <ul class="toc-list">
+            <li class="toc-item">
+                <span><span class="toc-number">01</span>Executive Summary</span>
+                <span>3</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">02</span>Problem Statement & Zielgruppe</span>
+                <span>4</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">03</span>Produktvision & Ziele</span>
+                <span>5</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">04</span>Funktionale Anforderungen</span>
+                <span>6</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">05</span>Technische Anforderungen</span>
+                <span>8</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">06</span>Design & UX Guidelines</span>
+                <span>10</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">07</span>Datenschutz & Compliance</span>
+                <span>11</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">08</span>Success Metrics & Analytics</span>
+                <span>12</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">09</span>Timeline & Budget</span>
+                <span>13</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">10</span>Risiken & Dependencies</span>
+                <span>14</span>
+            </li>
+            <li class="toc-item">
+                <span><span class="toc-number">11</span>Anhang</span>
+                <span>15</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Section 1: Executive Summary -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Executive Summary</h2>
+        </div>
+
+        <div class="info-box highlight">
+            <div class="info-box-title">Produktubersicht</div>
+            <p>{{PROJECT_SUMMARY}}</p>
+        </div>
+
+        <h3>Projektziel</h3>
+        <p>{{EXECUTIVE_SUMMARY}}</p>
+
+        <h3>Kerninformationen</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Projektname</div>
+                <div class="data-value">{{PROJECT_TITLE}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Geplanter Launch</div>
+                <div class="data-value">{{LAUNCH_DATE}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Budgetrahmen</div>
+                <div class="data-value">{{BUDGET}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Zielgruppe</div>
+                <div class="data-value">{{PRIMARY_USERS}}</div>
+            </div>
+        </div>
+
+        <h3>Das Wichtigste</h3>
+        <div class="info-box success">
+            <p>{{MOST_IMPORTANT}}</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 2: Problem & Zielgruppe -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Problem Statement & Zielgruppe</h2>
+        </div>
+
+        <h3>Das Problem</h3>
+        <div class="info-box">
+            <p>{{PROBLEM_STATEMENT}}</p>
+        </div>
+
+        <h3>Aktuelle Losung</h3>
+        <p>{{CURRENT_SOLUTIONS}}</p>
+
+        <h3>Unique Value Proposition</h3>
+        <p>{{UNIQUE_VALUE}}</p>
+
+        <h3>Zielgruppen</h3>
+        <div class="tags">
+            {{PRIMARY_USERS_TAGS}}
+        </div>
+
+        <h3>Geschatzte Zielgruppengrosse</h3>
+        <p><strong>{{TARGET_GROUP_SIZE}}</strong> potenzielle Nutzer</p>
+
+        <h3>User Personas</h3>
+        {{PERSONAS_HTML}}
+
+        <h3>Wettbewerber</h3>
+        <p>{{COMPETITORS}}</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 3: Vision & Ziele -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">Produktvision & Ziele</h2>
+        </div>
+
+        <h3>Langfristige Vision (2-3 Jahre)</h3>
+        <div class="info-box highlight">
+            <p>{{VISION}}</p>
+        </div>
+
+        <h3>Hauptziele fur Version 1.0</h3>
+        <div class="timeline">
+            {{GOALS_HTML}}
+        </div>
+
+        <h3>Key Performance Indicators (KPIs)</h3>
+        <div class="kpi-grid">
+            {{KPIS_HTML}}
+        </div>
+
+        <h3>Timeline-Faktoren</h3>
+        <div class="tags">
+            {{TIMING_FACTORS_TAGS}}
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 4: Funktionale Anforderungen -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title">Funktionale Anforderungen</h2>
+        </div>
+
+        <h3>Feature-Ubersicht nach Prioritat</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Prioritat</th>
+                    <th>Beschreibung</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{FEATURES_TABLE}}
+            </tbody>
+        </table>
+
+        <h3>Detaillierte Feature-Beschreibungen</h3>
+        {{FEATURES_CARDS}}
+
+        <h3>Authentifizierung & Benutzer</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Account erforderlich</div>
+                <div class="data-value">{{ACCOUNT_REQUIRED}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Auth-Methoden</div>
+                <div class="data-value">{{AUTH_METHODS}}</div>
+            </div>
+        </div>
+
+        {{ROLES_TABLE}}
+
+        <h3>Zusatzliche Funktionen</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Benachrichtigungen</div>
+                <div class="data-value">{{NOTIFICATIONS}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Suchfunktion</div>
+                <div class="data-value">{{SEARCH_FUNCTION}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Upload-Formate</div>
+                <div class="data-value">{{UPLOAD_FORMATS}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Export-Formate</div>
+                <div class="data-value">{{EXPORT_FORMATS}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Offline-Fahigkeit</div>
+                <div class="data-value">{{OFFLINE_CAPABILITY}}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 5: Technische Anforderungen -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title">Technische Anforderungen</h2>
+        </div>
+
+        <h3>Plattformen</h3>
+        <div class="tags">
+            {{PLATFORMS_TAGS}}
+        </div>
+
+        <h3>Browser-Unterstutzung</h3>
+        <div class="tags">
+            {{BROWSERS_TAGS}}
+        </div>
+
+        <h3>Performance-Anforderungen</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Gleichzeitige Nutzer</div>
+                <div class="data-value">{{CONCURRENT_USERS}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Max. Ladezeit</div>
+                <div class="data-value">{{MAX_LOAD_TIME}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Max. Response-Zeit</div>
+                <div class="data-value">{{MAX_RESPONSE_TIME}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Weitere Anforderungen</div>
+                <div class="data-value">{{OTHER_PERFORMANCE}}</div>
+            </div>
+        </div>
+
+        <h3>Integrationen</h3>
+        {{INTEGRATIONS_TABLE}}
+
+        <h3>Backend-Anforderungen</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Admin-Dashboard</div>
+                <div class="data-value">{{NEEDS_ADMIN}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">CMS</div>
+                <div class="data-value">{{NEEDS_CMS}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Payment-Provider</div>
+                <div class="data-value">{{PAYMENT_PROVIDERS}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Preismodell</div>
+                <div class="data-value">{{PRICING_MODEL}}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 6: Design & UX -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">06</span>
+            <h2 class="section-title">Design & UX Guidelines</h2>
+        </div>
+
+        <h3>Brand Guidelines</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Status</div>
+                <div class="data-value">{{BRAND_GUIDELINES_STATUS}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Farben</div>
+                <div class="data-value">{{BRAND_COLORS}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Schriftarten</div>
+                <div class="data-value">{{BRAND_FONTS}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Design-Stil</div>
+                <div class="data-value">{{DESIGN_STYLE}}</div>
+            </div>
+        </div>
+
+        <h3>Design-Inspirationen</h3>
+        <p>{{INSPIRATIONS}}</p>
+
+        <h3>Accessibility</h3>
+        <div class="info-box">
+            <div class="info-box-title">Standard</div>
+            <p>{{ACCESSIBILITY_STANDARD}}</p>
+        </div>
+
+        <h3>Sprachen</h3>
+        <p>{{LANGUAGES}}</p>
+
+        <h3>UX-Features</h3>
+        <div class="tags">
+            {{UX_FEATURES_TAGS}}
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 7: Datenschutz & Compliance -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">07</span>
+            <h2 class="section-title">Datenschutz & Compliance</h2>
+        </div>
+
+        <h3>Nutzer-Standorte</h3>
+        <div class="tags">
+            {{USER_LOCATIONS_TAGS}}
+        </div>
+
+        <h3>Compliance-Anforderungen</h3>
+        <div class="tags">
+            {{COMPLIANCE_TAGS}}
+        </div>
+
+        <h3>Datenschutz-Details</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Cookie-Banner</div>
+                <div class="data-value">{{COOKIE_BANNER}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Daten-Hosting</div>
+                <div class="data-value">{{DATA_HOSTING}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Sensible Daten</div>
+                <div class="data-value">{{SENSITIVE_DATA}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Verschlusselung</div>
+                <div class="data-value">{{ENCRYPTION}}</div>
+            </div>
+        </div>
+
+        {{SENSITIVE_DATA_TYPES}}
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 8: Analytics -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">08</span>
+            <h2 class="section-title">Success Metrics & Analytics</h2>
+        </div>
+
+        <h3>Analytics-Tools</h3>
+        <div class="tags">
+            {{ANALYTICS_TOOLS_TAGS}}
+        </div>
+
+        <h3>Zu trackende Events</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Event</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{TRACKING_EVENTS_TABLE}}
+            </tbody>
+        </table>
+
+        <h3>A/B Testing</h3>
+        <p>{{AB_TESTING}}</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 9: Timeline & Budget -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">09</span>
+            <h2 class="section-title">Timeline & Budget</h2>
+        </div>
+
+        <h3>Geplanter Launch</h3>
+        <div class="info-box highlight">
+            <div class="info-box-title">Zieldatum</div>
+            <p><strong>{{LAUNCH_DATE}}</strong></p>
+        </div>
+
+        <h3>Budget</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Budgetrahmen</div>
+                <div class="data-value">{{BUDGET}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Entwicklungsteam</div>
+                <div class="data-value">{{DEV_TEAM}}</div>
+            </div>
+        </div>
+
+        <h3>Vorhandene Team-Skills</h3>
+        <div class="tags">
+            {{TEAM_SKILLS_TAGS}}
+        </div>
+
+        <h3>Support & Wartung</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Support-Team</div>
+                <div class="data-value">{{SUPPORT_TEAM}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Update-Frequenz</div>
+                <div class="data-value">{{UPDATE_FREQUENCY}}</div>
+            </div>
+        </div>
+
+        <h3>Support-Kanale</h3>
+        <div class="tags">
+            {{SUPPORT_CHANNELS_TAGS}}
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 10: Risiken -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">10</span>
+            <h2 class="section-title">Risiken & Dependencies</h2>
+        </div>
+
+        <h3>Technische Risiken</h3>
+        <div class="info-box warning">
+            <p>{{TECHNICAL_RISKS}}</p>
+        </div>
+
+        <h3>Drittanbieter-Abhangigkeiten</h3>
+        <p>{{THIRD_PARTY_DEPS}}</p>
+
+        <h3>Rechtliche Einschrankungen</h3>
+        <p>{{LEGAL_CONSTRAINTS}}</p>
+
+        <h3>Projektrisiken</h3>
+        <div class="info-box warning">
+            <p>{{PROJECT_RISKS}}</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 11: Anhang -->
+    <div class="section">
+        <div class="doc-header">
+            <div class="doc-header-logo">Digitale<span class="accent">Dinge</span></div>
+            <div class="doc-header-info">
+                <div>{{PROJECT_TITLE}}</div>
+                <div>PRD v1.0</div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span class="section-number">11</span>
+            <h2 class="section-title">Anhang</h2>
+        </div>
+
+        <h3>Post-Launch Strategie</h3>
+        <h4>Wachstumsstrategie</h4>
+        <div class="tags">
+            {{GROWTH_STRATEGY_TAGS}}
+        </div>
+
+        <h4>Features fur Version 2.0</h4>
+        <p>{{FUTURE_FEATURES}}</p>
+
+        <h4>Skalierungsstrategie</h4>
+        <p>{{SCALING_STRATEGY}}</p>
+
+        <h3>Vorhandene Ressourcen</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Prototypen/Mockups</div>
+                <div class="data-value">{{HAS_PROTOTYPES}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">User/Market Research</div>
+                <div class="data-value">{{HAS_RESEARCH}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Beta-Tester</div>
+                <div class="data-value">{{BETA_TESTERS}}</div>
+            </div>
+        </div>
+
+        <h3>Zusatzliche Informationen</h3>
+        <p>{{ADDITIONAL_INFO}}</p>
+
+        <h3>Kontakt</h3>
+        <div class="data-grid">
+            <div class="data-item">
+                <div class="data-label">Hauptansprechpartner</div>
+                <div class="data-value">{{CONTACT_NAME}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Rolle</div>
+                <div class="data-value">{{CONTACT_ROLE}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">E-Mail</div>
+                <div class="data-value">{{CONTACT_EMAIL}}</div>
+            </div>
+            <div class="data-item">
+                <div class="data-label">Telefon</div>
+                <div class="data-value">{{CONTACT_PHONE}}</div>
+            </div>
+        </div>
+
+        {{STAKEHOLDERS_TABLE}}
+    </div>
+
+    <!-- Footer -->
+    <div class="page-footer">
+        <span>Digitale Dinge GmbH | digitaledin.ge</span>
+        <span>{{PROJECT_TITLE}} - PRD v1.0</span>
+    </div>
+
+</body>
+</html>
