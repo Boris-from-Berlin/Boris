@@ -1,0 +1,3 @@
+## 2026-02-05 - Improving Validation Feedback and Accessibility
+**Learning:** In long forms (71 questions), using native `alert()` for validation is disruptive. Replacing it with automatic focus and smooth scrolling to the first invalid field significantly improves the user experience. Additionally, ensuring that dynamically added fields maintain consistency with initial fields (e.g., `required` attributes) and include accessibility markers (`aria-label`) is crucial for a professional and inclusive interface.
+**Action:** Always prefer non-disruptive validation feedback (inline or scroll-to-focus) over `alert()` and ensure dynamic UI generation logic mirrors the accessibility and validation standards of the static source.

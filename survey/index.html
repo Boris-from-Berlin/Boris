@@ -25,7 +25,7 @@
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
-            <div class="progress-text">
+            <div class="progress-text" aria-live="polite">
                 <span id="currentSection">1</span> von <span id="totalSections">13</span> Abschnitten
             </div>
         </div>
@@ -81,7 +81,7 @@
                             <input type="text" name="stakeholder_name[]" placeholder="Name">
                             <input type="text" name="stakeholder_role[]" placeholder="Rolle">
                             <input type="text" name="stakeholder_responsibility[]" placeholder="Verantwortungsbereich">
-                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
                         </div>
                     </div>
                     <button type="button" class="btn-add" onclick="addStakeholder()">+ Weiteren Stakeholder hinzufugen</button>
@@ -268,7 +268,7 @@
                         <div class="goal-entry">
                             <span class="goal-number">1</span>
                             <input type="text" name="goals[]" required placeholder="Ziel eingeben...">
-                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
                         </div>
                     </div>
                     <button type="button" class="btn-add" onclick="addGoal()">+ Weiteres Ziel hinzufugen</button>
@@ -522,7 +522,7 @@
                         <div class="role-entry">
                             <input type="text" name="role_name[]" placeholder="Rollenname">
                             <input type="text" name="role_permissions[]" placeholder="Berechtigungen">
-                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
                         </div>
                     </div>
                     <button type="button" class="btn-add conditional-inline" data-condition="hasRoles" data-values="yes" onclick="addRole()">+ Weitere Rolle hinzufugen</button>
@@ -860,7 +860,7 @@
                                 <option value="import">Nur Import</option>
                                 <option value="export">Nur Export</option>
                             </select>
-                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
                         </div>
                     </div>
                     <button type="button" class="btn-add conditional-inline" data-condition="hasIntegrations" data-values="yes" onclick="addIntegration()">+ Weitere Integration hinzufugen</button>
@@ -1057,7 +1057,7 @@
                     <div id="inspirations" class="dynamic-list">
                         <div class="inspiration-entry">
                             <input type="url" name="inspirations[]" placeholder="https://example.com">
-                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
                         </div>
                     </div>
                     <button type="button" class="btn-add" onclick="addInspiration()">+ Weitere Inspiration hinzufugen</button>
@@ -1462,7 +1462,7 @@
                     <div id="trackingEvents" class="dynamic-list">
                         <div class="event-entry">
                             <input type="text" name="trackingEvents[]" placeholder="z.B. Button Click, Form Submit, Page View">
-                            <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+                            <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
                         </div>
                     </div>
                     <button type="button" class="btn-add" onclick="addTrackingEvent()">+ Weiteres Event hinzufugen</button>
