@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools | Digitale Dinge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Design System */
+        :root {
+            --color-primary: #1e40af;
+            --color-primary-light: #3b82f6;
+            --color-primary-dark: #1e3a8a;
+            --color-accent: #f97316;
+            --color-accent-light: #fb923c;
+            --color-accent-dark: #ea580c;
+            --color-white: #ffffff;
+            --color-gray-50: #f9fafb;
+            --color-gray-100: #f3f4f6;
+            --color-gray-200: #e5e7eb;
+            --color-gray-300: #d1d5db;
+            --color-gray-400: #9ca3af;
+            --color-gray-500: #6b7280;
+            --color-gray-600: #4b5563;
+            --color-gray-700: #374151;
+            --color-gray-800: #1f2937;
+            --color-gray-900: #111827;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-error: #ef4444;
+            --color-bg: #ffffff;
+            --color-bg-secondary: #f9fafb;
+            --color-text: #111827;
+            --color-text-secondary: #6b7280;
+            --color-text-muted: #9ca3af;
+            --color-border: #e5e7eb;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --radius-lg: 0.5rem;
+            --radius-xl: 0.75rem;
+            --radius-2xl: 1rem;
+            --radius-full: 9999px;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+            --space-24: 6rem;
+            --transition-fast: 150ms ease;
+            --transition-normal: 200ms ease;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-family); font-size: 1rem; line-height: 1.6; color: var(--color-text); background: var(--color-bg); }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 var(--space-6); }
+
+        /* Navigation */
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-border); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .nav-logo { font-size: 1.25rem; font-weight: 700; color: var(--color-text); text-decoration: none; }
+        .nav-logo span { color: var(--color-accent); }
+        .nav-links { display: flex; align-items: center; gap: var(--space-8); list-style: none; }
+        .nav-link { font-size: 0.875rem; font-weight: 500; color: var(--color-text-secondary); text-decoration: none; transition: color var(--transition-fast); }
+        .nav-link:hover, .nav-link.active { color: var(--color-primary); }
+
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-3) var(--space-6); font-size: 0.875rem; font-weight: 500; border-radius: var(--radius-lg); border: none; cursor: pointer; transition: all var(--transition-fast); text-decoration: none; }
+        .btn-lg { padding: var(--space-4) var(--space-8); font-size: 1rem; }
+        .btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.75rem; }
+        .btn-primary { background: var(--color-primary); color: var(--color-white); }
+        .btn-primary:hover { background: var(--color-primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .btn-accent { background: var(--color-accent); color: var(--color-white); }
+        .btn-accent:hover { background: var(--color-accent-dark); transform: translateY(-1px); }
+        .btn-outline { background: transparent; color: var(--color-primary); border: 2px solid var(--color-primary); }
+        .btn-outline:hover { background: var(--color-primary); color: var(--color-white); }
+        .btn-white { background: var(--color-white); color: var(--color-primary); }
+        .btn-ghost { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.3); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+        /* Badge */
+        .badge { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-3); font-size: 0.75rem; font-weight: 500; border-radius: var(--radius-full); }
+        .badge-primary { background: rgba(30, 64, 175, 0.1); color: var(--color-primary); }
+        .badge-accent { background: rgba(249, 115, 22, 0.1); color: var(--color-accent); }
+
+        /* Hero */
+        .hero { padding: var(--space-24) 0; padding-top: 160px; text-align: center; }
+        .hero-title { font-size: 3rem; font-weight: 700; margin-bottom: var(--space-6); line-height: 1.2; }
+        .hero-description { font-size: 1.25rem; color: var(--color-text-secondary); max-width: 600px; margin: 0 auto var(--space-8); }
+        .hero-actions { display: flex; justify-content: center; gap: var(--space-4); flex-wrap: wrap; }
+        .text-gradient { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        /* Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-8); text-align: center; padding: var(--space-16) 0; background: var(--color-bg-secondary); }
+        .stat-number { font-size: 2.25rem; font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2); }
+        .stat-number span { color: var(--color-accent); }
+        .stat-label { font-size: 0.875rem; color: var(--color-text-secondary); }
+
+        /* Section */
+        .section { padding: var(--space-20) 0; }
+        .section-header { text-align: center; max-width: 600px; margin: 0 auto var(--space-12); }
+        .section-badge { display: inline-block; margin-bottom: var(--space-4); }
+        .section-title { font-size: 1.875rem; margin-bottom: var(--space-4); }
+        .section-description { font-size: 1.125rem; color: var(--color-text-secondary); }
+
+        /* Grid */
+        .grid { display: grid; gap: var(--space-6); }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+        /* Tool Card */
+        .card { background: var(--color-white); border-radius: var(--radius-xl); padding: var(--space-6); border: 1px solid var(--color-border); transition: all var(--transition-normal); position: relative; overflow: hidden; }
+        .card:hover { border-color: var(--color-gray-300); box-shadow: var(--shadow-lg); }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--color-primary), var(--color-accent)); transform: scaleX(0); transform-origin: left; transition: transform var(--transition-normal); }
+        .card:hover::before { transform: scaleX(1); }
+        .tool-icon { width: 56px; height: 56px; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: var(--space-4); }
+        .tool-icon-blue { background: rgba(30, 64, 175, 0.1); color: var(--color-primary); }
+        .tool-icon-orange { background: rgba(249, 115, 22, 0.1); color: var(--color-accent); }
+        .tool-title { font-size: 1.25rem; font-weight: 600; margin-bottom: var(--space-2); }
+        .tool-description { font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: var(--space-6); line-height: 1.75; }
+        .tool-features { list-style: none; margin-bottom: var(--space-6); }
+        .tool-features li { display: flex; align-items: center; gap: var(--space-2); font-size: 0.875rem; color: var(--color-text-secondary); padding: var(--space-1) 0; }
+        .tool-features li::before { content: '✓'; color: var(--color-success); font-weight: 700; }
+
+        /* CTA */
+        .cta-section { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); color: var(--color-white); border-radius: var(--radius-2xl); padding: var(--space-16); text-align: center; }
+        .cta-section h2 { color: var(--color-white); margin-bottom: var(--space-4); font-size: 1.875rem; }
+        .cta-section p { color: rgba(255, 255, 255, 0.8); margin-bottom: var(--space-8); font-size: 1.125rem; }
+
+        /* Footer */
+        .footer { background: var(--color-gray-900); color: var(--color-gray-400); padding: var(--space-16) 0 var(--space-8); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-12); margin-bottom: var(--space-12); }
+        .footer-brand { font-size: 1.25rem; font-weight: 700; color: var(--color-white); margin-bottom: var(--space-4); }
+        .footer-brand span { color: var(--color-accent); }
+        .footer-title { font-size: 0.875rem; font-weight: 600; color: var(--color-white); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-4); }
+        .footer-links { list-style: none; }
+        .footer-link { display: block; padding: var(--space-2) 0; font-size: 0.875rem; color: var(--color-gray-400); text-decoration: none; transition: color var(--transition-fast); }
+        .footer-link:hover { color: var(--color-white); }
+        .footer-bottom { padding-top: var(--space-8); border-top: 1px solid var(--color-gray-800); display: flex; justify-content: space-between; font-size: 0.875rem; }
+
+        /* Tabs */
+        .tabs { display: flex; border-bottom: 2px solid var(--color-border); margin-bottom: var(--space-8); margin-top: var(--space-8); }
+        .tab { padding: var(--space-4) var(--space-6); font-size: 0.875rem; font-weight: 500; color: var(--color-text-secondary); background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all var(--transition-fast); }
+        .tab:hover { color: var(--color-text); }
+        .tab.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+        /* Forms */
+        .form-group { margin-bottom: var(--space-6); }
+        .form-label { display: block; font-size: 0.875rem; font-weight: 500; color: var(--color-text); margin-bottom: var(--space-2); }
+        .form-label.required::after { content: ' *'; color: var(--color-error); }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: var(--space-3) var(--space-4); font-family: var(--font-family); font-size: 1rem; color: var(--color-text); background: var(--color-white); border: 2px solid var(--color-border); border-radius: var(--radius-lg); transition: all var(--transition-fast); }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1); }
+        .form-textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+        .form-hint { font-size: 0.75rem; color: var(--color-text-muted); margin-top: var(--space-1); }
+
+        /* Checkbox & Radio */
+        .form-check { display: flex; align-items: center; gap: var(--space-3); cursor: pointer; padding: var(--space-2) 0; }
+        .form-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+        .form-check-box { width: 20px; height: 20px; border: 2px solid var(--color-border); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; transition: all var(--transition-fast); flex-shrink: 0; }
+        .form-check input:checked + .form-check-box { background: var(--color-primary); border-color: var(--color-primary); }
+        .form-check input:checked + .form-check-box::after { content: ''; width: 5px; height: 9px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -2px; }
+        .form-check-label { font-size: 0.875rem; color: var(--color-text); }
+        .checkbox-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
+
+        /* Platform Cards */
+        .platform-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+        .platform-card { cursor: pointer; }
+        .platform-card input { position: absolute; opacity: 0; }
+        .platform-content { display: flex; flex-direction: column; align-items: center; padding: var(--space-6) var(--space-4); background: var(--color-gray-50); border: 2px solid var(--color-border); border-radius: var(--radius-xl); transition: all var(--transition-fast); }
+        .platform-card input:checked + .platform-content { background: rgba(30, 64, 175, 0.05); border-color: var(--color-primary); }
+        .platform-card:hover .platform-content { border-color: var(--color-gray-400); }
+        .platform-icon { font-size: 32px; margin-bottom: var(--space-2); }
+        .platform-name { font-size: 0.875rem; font-weight: 500; }
+
+        /* Feature List */
+        .feature-list { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-3); }
+        .feature-item { display: flex; gap: var(--space-2); }
+        .feature-item input { flex: 1; }
+        .btn-remove { width: 40px; height: 44px; border: none; background: var(--color-gray-100); color: var(--color-text-secondary); border-radius: var(--radius-lg); font-size: 1.25rem; cursor: pointer; transition: all var(--transition-fast); }
+        .btn-remove:hover { background: var(--color-error); color: var(--color-white); }
+        .btn-add { background: none; border: 2px dashed var(--color-border); color: var(--color-text-secondary); padding: var(--space-2) var(--space-4); border-radius: var(--radius-lg); cursor: pointer; font-size: 0.875rem; transition: all var(--transition-fast); }
+        .btn-add:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+        /* Progress */
+        .progress-wrapper { background: var(--color-white); border-radius: var(--radius-xl); padding: var(--space-6); margin-bottom: var(--space-8); border: 1px solid var(--color-border); }
+        .progress-info { display: flex; justify-content: space-between; margin-bottom: var(--space-3); }
+        .progress-label { font-size: 0.875rem; color: var(--color-text-secondary); }
+        .progress-value { font-size: 0.875rem; font-weight: 600; color: var(--color-primary); }
+        .progress { height: 8px; background: var(--color-gray-200); border-radius: var(--radius-full); overflow: hidden; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--color-primary), var(--color-accent)); border-radius: var(--radius-full); transition: width 0.3s ease; }
+        .progress-steps { display: flex; justify-content: space-between; margin-top: var(--space-4); }
+        .step { font-size: 0.75rem; color: var(--color-text-muted); position: relative; padding-top: var(--space-3); }
+        .step::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; background: var(--color-gray-300); border-radius: var(--radius-full); }
+        .step.active { color: var(--color-primary); font-weight: 500; }
+        .step.active::before { background: var(--color-primary); }
+        .step.completed::before { background: var(--color-accent); }
+
+        /* Step Header */
+        .step-header { display: flex; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border); }
+        .step-number { font-size: 1.875rem; font-weight: 700; color: var(--color-accent); line-height: 1; }
+        .step-header h2 { font-size: 1.25rem; margin-bottom: var(--space-1); }
+        .step-header p { font-size: 0.875rem; color: var(--color-text-secondary); margin: 0; }
+
+        /* Form Step */
+        .form-step { display: none; animation: fadeIn 0.3s ease; }
+        .form-step.active { display: block; }
+
+        /* Form Nav */
+        .form-nav { display: flex; justify-content: space-between; margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+
+        /* Success */
+        .success-card { background: var(--color-white); border-radius: var(--radius-xl); padding: var(--space-12); text-align: center; border: 1px solid var(--color-border); }
+        .success-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); color: var(--color-white); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto var(--space-6); }
+        .success-card h2 { margin-bottom: var(--space-4); }
+        .success-card p { margin-bottom: var(--space-8); max-width: 400px; margin-left: auto; margin-right: auto; color: var(--color-text-secondary); }
+        .success-actions { display: flex; justify-content: center; gap: var(--space-4); }
+
+        /* Dashboard Filters */
+        .dash-filter { flex: 1; padding: var(--space-2) var(--space-3); font-size: 0.75rem; font-weight: 500; color: var(--color-text-secondary); background: transparent; border: none; border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-fast); }
+        .dash-filter:hover { color: var(--color-text); background: var(--color-white); }
+        .dash-filter.active { color: var(--color-white); background: var(--color-primary); }
+        .type-badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); font-size: 0.7rem; font-weight: 500; border-radius: var(--radius-full); }
+        .type-badge-prd { background: rgba(30, 64, 175, 0.1); color: var(--color-primary); }
+        .type-badge-request { background: rgba(249, 115, 22, 0.1); color: var(--color-accent); }
+        .type-badge-estimate { background: rgba(16, 185, 129, 0.1); color: var(--color-success); }
+        .dash-action { padding: var(--space-1); font-size: 0.875rem; background: transparent; border: none; cursor: pointer; border-radius: var(--radius-md); transition: all var(--transition-fast); }
+        .dash-action:hover { background: var(--color-gray-100); }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-title { font-size: 2rem; }
+            .form-row, .checkbox-grid, .platform-grid { grid-template-columns: 1fr; }
+            .hero-actions, .footer-bottom { flex-direction: column; gap: var(--space-4); align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="#" class="nav-logo">Digitale<span>Dinge</span></a>
+                <ul class="nav-links">
+                    <li><a href="#tools" class="nav-link active">Tools</a></li>
+                    <li><a href="#prd" class="nav-link">PRD Generator</a></li>
+                    <li><a href="#calculator" class="nav-link">Kostenrechner</a></li>
+                    <li><a href="#contact" class="nav-link">Kontakt</a></li>
+                    <li><a href="#dashboard" class="nav-link" onclick="showTab('dashboard')">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <span class="badge badge-accent">Digitale Werkzeuge</span>
+            <h1 class="hero-title">
+                Ihre Projekte.<br>
+                <span class="text-gradient">Professionell geplant.</span>
+            </h1>
+            <p class="hero-description">
+                Nutzen Sie unsere kostenlosen Tools, um Ihr Projekt perfekt vorzubereiten - vom PRD bis zum Kostenvoranschlag.
+            </p>
+            <div class="hero-actions">
+                <a href="#prd" class="btn btn-primary btn-lg">PRD erstellen</a>
+                <a href="#calculator" class="btn btn-outline btn-lg">Kosten berechnen</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+        <div class="container" style="display: contents;">
+            <div class="stat">
+                <div class="stat-number">500<span>+</span></div>
+                <div class="stat-label">PRDs erstellt</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">2.5<span>M</span></div>
+                <div class="stat-label">Projektvolumen kalkuliert</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">98<span>%</span></div>
+                <div class="stat-label">Kundenzufriedenheit</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24<span>h</span></div>
+                <div class="stat-label">Antwortzeit</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Overview -->
+    <section class="section" id="tools">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-primary section-badge">Unsere Tools</span>
+                <h2 class="section-title">Alles fur Ihren Projekterfolg</h2>
+                <p class="section-description">Von der ersten Idee bis zum fertigen Projekt - unsere Tools begleiten Sie durch jeden Schritt.</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="tool-icon tool-icon-blue">📄</div>
+                    <h3 class="tool-title">PRD Generator</h3>
+                    <p class="tool-description">Erstellen Sie ein professionelles Product Requirements Document durch unseren strukturierten Fragebogen.</p>
+                    <ul class="tool-features">
+                        <li>5 strukturierte Schritte</li>
+                        <li>Alle wichtigen Projektdetails</li>
+                        <li>JSON-Export</li>
+                    </ul>
+                    <a href="#prd" class="btn btn-primary">PRD erstellen</a>
+                </div>
+
+                <div class="card">
+                    <div class="tool-icon tool-icon-orange">💰</div>
+                    <h3 class="tool-title">Projektkosten-Rechner</h3>
+                    <p class="tool-description">Kalkulieren Sie die geschatzten Kosten fur Ihr Projekt. Transparent und nachvollziehbar.</p>
+                    <ul class="tool-features">
+                        <li>Interaktive Kalkulation</li>
+                        <li>Aufschlusselung nach Bereichen</li>
+                        <li>Sofortiges Ergebnis</li>
+                    </ul>
+                    <a href="#calculator" class="btn btn-accent">Kosten berechnen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs for Tools -->
+    <section class="section" style="background: var(--color-bg-secondary);">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('prd')">PRD Generator</button>
+                <button class="tab" onclick="showTab('calculator')">Kostenrechner</button>
+                <button class="tab" onclick="showTab('contact')">Kontakt</button>
+                <button class="tab" onclick="showTab('dashboard')">Dashboard</button>
+            </div>
+
+            <!-- PRD Generator Tab -->
+            <div id="prd" class="tab-content active">
+                <div style="background: var(--color-white); border-radius: var(--radius-xl); padding: var(--space-8); border: 1px solid var(--color-border);">
+                    <div class="progress-wrapper" style="border: none; padding: 0; margin-bottom: var(--space-6);">
+                        <div class="progress-info">
+                            <span class="progress-label">Fortschritt</span>
+                            <span class="progress-value"><span id="currentStep">1</span> / 5</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" id="progressBar" style="width: 20%"></div>
+                        </div>
+                        <div class="progress-steps">
+                            <div class="step active" data-step="1">Basics</div>
+                            <div class="step" data-step="2">Problem</div>
+                            <div class="step" data-step="3">Features</div>
+                            <div class="step" data-step="4">Technik</div>
+                            <div class="step" data-step="5">Details</div>
+                        </div>
+                    </div>
+
+                    <form id="prdForm">
+                        <!-- Step 1 -->
+                        <div class="form-step active" data-step="1">
+                            <div class="step-header">
+                                <span class="step-number">01</span>
+                                <div>
+                                    <h2>Projekt-Grundlagen</h2>
+                                    <p>Grundlegende Informationen zu Ihrem Projekt</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">Projektname</label>
+                                <input type="text" class="form-input" name="projectName" required placeholder="z.B. TaskFlow Pro">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">Kurzbeschreibung</label>
+                                <input type="text" class="form-input" name="projectSummary" required maxlength="200" placeholder="Was macht Ihre App? (max. 200 Zeichen)">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required">Ihr Name</label>
+                                    <input type="text" class="form-input" name="contactName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">E-Mail</label>
+                                    <input type="email" class="form-input" name="contactEmail" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="form-step" data-step="2">
+                            <div class="step-header">
+                                <span class="step-number">02</span>
+                                <div>
+                                    <h2>Problem & Zielgruppe</h2>
+                                    <p>Welches Problem losen Sie fur wen?</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">Welches Problem lost Ihre App?</label>
+                                <textarea class="form-textarea" name="problemStatement" required placeholder="Beschreiben Sie das Problem..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Wer sind Ihre Nutzer?</label>
+                                <div class="checkbox-grid">
+                                    <label class="form-check"><input type="checkbox" name="targetUsers" value="b2b"><span class="form-check-box"></span><span class="form-check-label">B2B (Unternehmen)</span></label>
+                                    <label class="form-check"><input type="checkbox" name="targetUsers" value="b2c"><span class="form-check-box"></span><span class="form-check-label">B2C (Endkunden)</span></label>
+                                    <label class="form-check"><input type="checkbox" name="targetUsers" value="internal"><span class="form-check-box"></span><span class="form-check-label">Interne Mitarbeiter</span></label>
+                                    <label class="form-check"><input type="checkbox" name="targetUsers" value="partners"><span class="form-check-box"></span><span class="form-check-label">Partner/Reseller</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="form-step" data-step="3">
+                            <div class="step-header">
+                                <span class="step-number">03</span>
+                                <div>
+                                    <h2>Features & Funktionen</h2>
+                                    <p>Was soll Ihre App konnen?</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">Hauptfunktionen (Must-Have)</label>
+                                <div id="mustHaveFeatures" class="feature-list">
+                                    <div class="feature-item">
+                                        <input type="text" class="form-input" name="mustHave[]" placeholder="z.B. Benutzerregistrierung">
+                                        <button type="button" class="btn-remove" onclick="this.parentElement.remove()">×</button>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-add" onclick="addFeature('mustHaveFeatures')">+ Feature hinzufugen</button>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Welche Funktionen werden benotigt?</label>
+                                <div class="checkbox-grid">
+                                    <label class="form-check"><input type="checkbox" name="features" value="auth"><span class="form-check-box"></span><span class="form-check-label">User Login</span></label>
+                                    <label class="form-check"><input type="checkbox" name="features" value="payments"><span class="form-check-box"></span><span class="form-check-label">Zahlungen</span></label>
+                                    <label class="form-check"><input type="checkbox" name="features" value="notifications"><span class="form-check-box"></span><span class="form-check-label">Benachrichtigungen</span></label>
+                                    <label class="form-check"><input type="checkbox" name="features" value="search"><span class="form-check-box"></span><span class="form-check-label">Suchfunktion</span></label>
+                                    <label class="form-check"><input type="checkbox" name="features" value="admin"><span class="form-check-box"></span><span class="form-check-label">Admin Panel</span></label>
+                                    <label class="form-check"><input type="checkbox" name="features" value="analytics"><span class="form-check-box"></span><span class="form-check-label">Analytics</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="form-step" data-step="4">
+                            <div class="step-header">
+                                <span class="step-number">04</span>
+                                <div>
+                                    <h2>Technische Anforderungen</h2>
+                                    <p>Plattformen und Integrationen</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">Plattformen</label>
+                                <div class="platform-grid">
+                                    <label class="platform-card"><input type="checkbox" name="platforms" value="web"><div class="platform-content"><span class="platform-icon">🌐</span><span class="platform-name">Web</span></div></label>
+                                    <label class="platform-card"><input type="checkbox" name="platforms" value="ios"><div class="platform-content"><span class="platform-icon">📱</span><span class="platform-name">iOS</span></div></label>
+                                    <label class="platform-card"><input type="checkbox" name="platforms" value="android"><div class="platform-content"><span class="platform-icon">🤖</span><span class="platform-name">Android</span></div></label>
+                                    <label class="platform-card"><input type="checkbox" name="platforms" value="desktop"><div class="platform-content"><span class="platform-icon">🖥️</span><span class="platform-name">Desktop</span></div></label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Integrationen</label>
+                                <textarea class="form-textarea" name="integrations" rows="2" placeholder="z.B. Slack, Salesforce, eigene APIs..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="form-step" data-step="5">
+                            <div class="step-header">
+                                <span class="step-number">05</span>
+                                <div>
+                                    <h2>Projektdetails</h2>
+                                    <p>Timeline, Budget und weitere Infos</p>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Gewunschter Launch</label>
+                                    <input type="date" class="form-input" name="launchDate">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Budget</label>
+                                    <select class="form-select" name="budget">
+                                        <option value="">Bitte wahlen...</option>
+                                        <option value="<10k">&lt; 10.000 EUR</option>
+                                        <option value="10-25k">10.000 - 25.000 EUR</option>
+                                        <option value="25-50k">25.000 - 50.000 EUR</option>
+                                        <option value="50-100k">50.000 - 100.000 EUR</option>
+                                        <option value=">100k">&gt; 100.000 EUR</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Was ist das Wichtigste?</label>
+                                <textarea class="form-textarea" name="priority" rows="3" placeholder="Was muss unbedingt gelingen?"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-nav">
+                            <button type="button" class="btn btn-outline" id="prevBtn" onclick="prevStep()" disabled>← Zuruck</button>
+                            <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">Weiter →</button>
+                            <button type="submit" class="btn btn-accent" id="submitBtn" style="display: none;">PRD erstellen</button>
+                        </div>
+                    </form>
+
+                    <div id="prdSuccess" class="success-card" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h2>PRD erstellt!</h2>
+                        <p>Ihre Projektanforderungen wurden erfasst.</p>
+                        <div class="success-actions">
+                            <button class="btn btn-primary" onclick="downloadPRD()">JSON herunterladen</button>
+                            <button class="btn btn-outline" onclick="resetPRD()">Neues PRD</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculator Tab -->
+            <div id="calculator" class="tab-content">
+                <div style="background: var(--color-white); border-radius: var(--radius-xl); padding: var(--space-8); border: 1px solid var(--color-border);">
+                    <h2 style="margin-bottom: var(--space-6);">Projektkosten-Rechner</h2>
+
+                    <div class="form-group">
+                        <label class="form-label">Projektart</label>
+                        <div class="platform-grid" style="grid-template-columns: repeat(3, 1fr);">
+                            <label class="platform-card"><input type="radio" name="calcType" value="web" checked onchange="calculate()"><div class="platform-content"><span class="platform-icon">🌐</span><span class="platform-name">Web-App</span></div></label>
+                            <label class="platform-card"><input type="radio" name="calcType" value="mobile" onchange="calculate()"><div class="platform-content"><span class="platform-icon">📱</span><span class="platform-name">Mobile</span></div></label>
+                            <label class="platform-card"><input type="radio" name="calcType" value="both" onchange="calculate()"><div class="platform-content"><span class="platform-icon">🔗</span><span class="platform-name">Beides</span></div></label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Komplexitat: <span id="complexityLabel">Standard</span></label>
+                        <input type="range" class="form-input" id="complexity" min="1" max="5" value="3" style="padding: 0;" onchange="calculate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Features</label>
+                        <div class="checkbox-grid">
+                            <label class="form-check"><input type="checkbox" name="calcFeatures" value="2000" onchange="calculate()"><span class="form-check-box"></span><span class="form-check-label">User Login (+2.000€)</span></label>
+                            <label class="form-check"><input type="checkbox" name="calcFeatures" value="4000" onchange="calculate()"><span class="form-check-box"></span><span class="form-check-label">Zahlungen (+4.000€)</span></label>
+                            <label class="form-check"><input type="checkbox" name="calcFeatures" value="3000" onchange="calculate()"><span class="form-check-box"></span><span class="form-check-label">Admin Panel (+3.000€)</span></label>
+                            <label class="form-check"><input type="checkbox" name="calcFeatures" value="2000" onchange="calculate()"><span class="form-check-box"></span><span class="form-check-label">Suche (+2.000€)</span></label>
+                            <label class="form-check"><input type="checkbox" name="calcFeatures" value="2500" onchange="calculate()"><span class="form-check-box"></span><span class="form-check-label">Analytics (+2.500€)</span></label>
+                            <label class="form-check"><input type="checkbox" name="calcFeatures" value="3500" onchange="calculate()"><span class="form-check-box"></span><span class="form-check-label">API Integration (+3.500€)</span></label>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, rgba(30,64,175,0.05), rgba(249,115,22,0.05)); border-radius: var(--radius-xl); padding: var(--space-8); text-align: center; margin-top: var(--space-6);">
+                        <div style="font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: var(--space-2);">Geschatzte Kosten</div>
+                        <div style="font-size: 3rem; font-weight: 700;" class="text-gradient" id="totalPrice">8.000 EUR</div>
+                        <div style="font-size: 0.875rem; color: var(--color-text-secondary); margin-top: var(--space-2);">Bereich: <span id="priceRange">6.800 - 9.600 EUR</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Tab -->
+            <div id="contact" class="tab-content">
+                <div style="background: var(--color-white); border-radius: var(--radius-xl); padding: var(--space-8); border: 1px solid var(--color-border);">
+                    <h2 style="margin-bottom: var(--space-2);">Projekt anfragen</h2>
+                    <p style="color: var(--color-text-secondary); margin-bottom: var(--space-6);">Wir melden uns innerhalb von 24 Stunden.</p>
+
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label required">Ihr Name</label>
+                                <input type="text" class="form-input" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">E-Mail</label>
+                                <input type="email" class="form-input" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Ihre Nachricht</label>
+                            <textarea class="form-textarea" name="message" required placeholder="Beschreiben Sie Ihr Projekt..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent btn-lg">Anfrage senden</button>
+                    </form>
+
+                    <div id="contactSuccess" class="success-card" style="display: none; margin-top: var(--space-6);">
+                        <div class="success-icon">✓</div>
+                        <h2>Vielen Dank!</h2>
+                        <p>Wir melden uns in Kurze bei Ihnen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content">
+                <div style="background: var(--color-white); border-radius: var(--radius-xl); padding: var(--space-8); border: 1px solid var(--color-border);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+                        <div>
+                            <h2 style="margin-bottom: var(--space-1);">Dashboard</h2>
+                            <p style="color: var(--color-text-secondary); font-size: 0.875rem;">Ubersicht aller Anfragen und PRDs</p>
+                        </div>
+                        <div style="display: flex; gap: var(--space-3);">
+                            <button class="btn btn-outline btn-sm" onclick="exportAll()">Export JSON</button>
+                            <button class="btn btn-sm" style="background: var(--color-gray-100); color: var(--color-text-secondary);" onclick="clearAll()">Alle loschen</button>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); margin-bottom: var(--space-6);">
+                        <div style="background: var(--color-gray-50); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; align-items: center; gap: var(--space-3);">
+                            <span style="font-size: 24px;">📄</span>
+                            <div>
+                                <div id="dashPrdCount" style="font-size: 1.5rem; font-weight: 700;">0</div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary);">PRDs</div>
+                            </div>
+                        </div>
+                        <div style="background: var(--color-gray-50); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; align-items: center; gap: var(--space-3);">
+                            <span style="font-size: 24px;">📬</span>
+                            <div>
+                                <div id="dashRequestCount" style="font-size: 1.5rem; font-weight: 700;">0</div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Anfragen</div>
+                            </div>
+                        </div>
+                        <div style="background: var(--color-gray-50); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; align-items: center; gap: var(--space-3);">
+                            <span style="font-size: 24px;">💰</span>
+                            <div>
+                                <div id="dashEstimateCount" style="font-size: 1.5rem; font-weight: 700;">0</div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Schatzungen</div>
+                            </div>
+                        </div>
+                        <div style="background: var(--color-gray-50); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; align-items: center; gap: var(--space-3);">
+                            <span style="font-size: 24px;">📊</span>
+                            <div>
+                                <div id="dashTotalCount" style="font-size: 1.5rem; font-weight: 700;">0</div>
+                                <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Gesamt</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-4); background: var(--color-gray-50); padding: var(--space-2); border-radius: var(--radius-lg);">
+                        <button class="dash-filter active" data-filter="all" onclick="filterDashboard('all')">Alle</button>
+                        <button class="dash-filter" data-filter="prd" onclick="filterDashboard('prd')">PRDs</button>
+                        <button class="dash-filter" data-filter="request" onclick="filterDashboard('request')">Anfragen</button>
+                        <button class="dash-filter" data-filter="estimate" onclick="filterDashboard('estimate')">Schatzungen</button>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="dashEmpty" style="text-align: center; padding: var(--space-12);">
+                        <div style="font-size: 48px; margin-bottom: var(--space-4);">📭</div>
+                        <h3 style="margin-bottom: var(--space-2);">Noch keine Eintrage</h3>
+                        <p style="color: var(--color-text-secondary); margin-bottom: var(--space-6);">Erstellen Sie ein PRD oder senden Sie eine Anfrage.</p>
+                        <div style="display: flex; justify-content: center; gap: var(--space-4);">
+                            <button class="btn btn-primary" onclick="showTab('prd')">PRD erstellen</button>
+                            <button class="btn btn-outline" onclick="showTab('contact')">Anfrage senden</button>
+                        </div>
+                    </div>
+
+                    <!-- Data Table -->
+                    <div id="dashTable" style="display: none; overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--color-gray-50);">
+                                    <th style="padding: var(--space-3) var(--space-4); text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-secondary);">Typ</th>
+                                    <th style="padding: var(--space-3) var(--space-4); text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-secondary);">Name/Projekt</th>
+                                    <th style="padding: var(--space-3) var(--space-4); text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-secondary);">E-Mail</th>
+                                    <th style="padding: var(--space-3) var(--space-4); text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-secondary);">Datum</th>
+                                    <th style="padding: var(--space-3) var(--space-4); text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--color-text-secondary);">Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Bereit fur Ihr nachstes Projekt?</h2>
+                <p>Starten Sie jetzt mit unserem PRD-Generator.</p>
+                <div class="hero-actions">
+                    <a href="#prd" class="btn btn-white btn-lg" onclick="showTab('prd')">Jetzt starten</a>
+                    <a href="#contact" class="btn btn-ghost btn-lg" onclick="showTab('contact')">Kontakt aufnehmen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Digitale<span>Dinge</span></div>
+                    <p>Digitale Losungen fur Ihr Business.</p>
+                    <p style="margin-top: var(--space-4); font-size: 0.875rem;">
+                        Digitale Dinge GmbH<br>
+                        Johann-Gottlieb-Fichte-Str. 7<br>
+                        16540 Hohen Neuendorf
+                    </p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="#prd" class="footer-link" onclick="showTab('prd')">PRD Generator</a></li>
+                        <li><a href="#calculator" class="footer-link" onclick="showTab('calculator')">Kostenrechner</a></li>
+                        <li><a href="#contact" class="footer-link" onclick="showTab('contact')">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Kontakt</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+493303539270" class="footer-link">+49 3303 53 92 70 80</a></li>
+                        <li><a href="mailto:hallo@digitaledin.ge" class="footer-link">hallo@digitaledin.ge</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Rechtliches</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://digitaledin.ge/impressum.html" class="footer-link">Impressum</a></li>
+                        <li><a href="#" class="footer-link">Datenschutz</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Digitale Dinge GmbH</span>
+                <span>Made with ♥ in Berlin</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector(`[onclick="showTab('${tabId}')"]`)?.classList.add('active');
+            document.getElementById(tabId)?.classList.add('active');
+            if (tabId === 'dashboard') loadDashboard();
+        }
+
+        // PRD Form
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('completed');
+                document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
+                currentStep++;
+                document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
+                document.querySelector(`.step[data-step="${currentStep - 1}"]`).classList.remove('completed');
+                currentStep--;
+                document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('progressBar').style.width = (currentStep / totalSteps * 100) + '%';
+            document.getElementById('currentStep').textContent = currentStep;
+            document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('active', i + 1 === currentStep));
+            document.getElementById('prevBtn').disabled = currentStep === 1;
+            document.getElementById('nextBtn').style.display = currentStep === totalSteps ? 'none' : 'inline-flex';
+            document.getElementById('submitBtn').style.display = currentStep === totalSteps ? 'inline-flex' : 'none';
+        }
+
+        function addFeature(containerId) {
+            const container = document.getElementById(containerId);
+            const item = document.createElement('div');
+            item.className = 'feature-item';
+            item.innerHTML = '<input type="text" class="form-input" name="mustHave[]" placeholder="Feature..."><button type="button" class="btn-remove" onclick="this.parentElement.remove()">×</button>';
+            container.appendChild(item);
+        }
+
+        document.getElementById('prdForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const mustHaves = [];
+            document.querySelectorAll('input[name="mustHave[]"]').forEach(i => { if(i.value) mustHaves.push(i.value); });
+            const data = {
+                submittedAt: new Date().toISOString(),
+                project: formData.get('projectName'),
+                summary: formData.get('projectSummary'),
+                contact: { name: formData.get('contactName'), email: formData.get('contactEmail') },
+                problem: formData.get('problemStatement'),
+                targetUsers: formData.getAll('targetUsers'),
+                mustHaveFeatures: mustHaves,
+                features: formData.getAll('features'),
+                platforms: formData.getAll('platforms'),
+                integrations: formData.get('integrations'),
+                launchDate: formData.get('launchDate'),
+                budget: formData.get('budget'),
+                priority: formData.get('priority')
+            };
+            localStorage.setItem('prdData', JSON.stringify(data));
+            document.getElementById('prdForm').style.display = 'none';
+            document.querySelector('.progress-wrapper').style.display = 'none';
+            document.getElementById('prdSuccess').style.display = 'block';
+            loadDashboard();
+        });
+
+        function downloadPRD() {
+            const data = localStorage.getItem('prdData');
+            if (data) {
+                const blob = new Blob([data], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'prd-' + new Date().toISOString().split('T')[0] + '.json';
+                a.click();
+            }
+        }
+
+        function resetPRD() {
+            currentStep = 1;
+            updateProgress();
+            document.getElementById('prdForm').reset();
+            document.getElementById('prdForm').style.display = 'block';
+            document.querySelector('.progress-wrapper').style.display = 'block';
+            document.getElementById('prdSuccess').style.display = 'none';
+            document.querySelectorAll('.form-step').forEach((s, i) => s.classList.toggle('active', i === 0));
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('completed'));
+        }
+
+        // Calculator
+        const BASE = { web: 8000, mobile: 15000, both: 20000 };
+        const COMPLEXITY = { 1: 0.7, 2: 0.85, 3: 1, 4: 1.3, 5: 1.6 };
+        const LABELS = { 1: 'Sehr einfach', 2: 'Einfach', 3: 'Standard', 4: 'Komplex', 5: 'Sehr komplex' };
+
+        function calculate() {
+            const type = document.querySelector('input[name="calcType"]:checked').value;
+            const complexity = document.getElementById('complexity').value;
+            document.getElementById('complexityLabel').textContent = LABELS[complexity];
+
+            let total = BASE[type] * COMPLEXITY[complexity];
+            document.querySelectorAll('input[name="calcFeatures"]:checked').forEach(f => total += parseInt(f.value));
+
+            total = Math.round(total / 500) * 500;
+            document.getElementById('totalPrice').textContent = total.toLocaleString('de-DE') + ' EUR';
+            document.getElementById('priceRange').textContent = Math.round(total * 0.85).toLocaleString('de-DE') + ' - ' + Math.round(total * 1.2).toLocaleString('de-DE') + ' EUR';
+        }
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const request = {
+                type: 'request',
+                contact: { name: formData.get('name'), email: formData.get('email') },
+                message: formData.get('message'),
+                submittedAt: new Date().toISOString()
+            };
+            const requests = JSON.parse(localStorage.getItem('contactRequests') || '[]');
+            requests.push(request);
+            localStorage.setItem('contactRequests', JSON.stringify(requests));
+            this.style.display = 'none';
+            document.getElementById('contactSuccess').style.display = 'block';
+            loadDashboard();
+        });
+
+        // Dashboard
+        let currentDashFilter = 'all';
+
+        function loadDashboard() {
+            const prd = JSON.parse(localStorage.getItem('prdData') || 'null');
+            const requests = JSON.parse(localStorage.getItem('contactRequests') || '[]');
+            const estimates = JSON.parse(localStorage.getItem('costEstimates') || '[]');
+
+            const prdCount = prd ? 1 : 0;
+            document.getElementById('dashPrdCount').textContent = prdCount;
+            document.getElementById('dashRequestCount').textContent = requests.length;
+            document.getElementById('dashEstimateCount').textContent = estimates.length;
+            document.getElementById('dashTotalCount').textContent = prdCount + requests.length + estimates.length;
+
+            let allData = [];
+            if (prd) allData.push({ type: 'prd', data: prd, name: prd.project || 'PRD', email: prd.contact?.email || '-', date: prd.submittedAt });
+            requests.forEach((r, i) => allData.push({ type: 'request', data: r, id: i, name: r.contact?.name || 'Anfrage', email: r.contact?.email || '-', date: r.submittedAt }));
+            estimates.forEach((e, i) => allData.push({ type: 'estimate', data: e, id: i, name: 'Schatzung ' + (i+1), email: '-', date: e.generatedAt }));
+
+            if (currentDashFilter !== 'all') allData = allData.filter(d => d.type === currentDashFilter);
+            allData.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const empty = document.getElementById('dashEmpty');
+            const table = document.getElementById('dashTable');
+            const body = document.getElementById('dashBody');
+
+            if (allData.length === 0) {
+                empty.style.display = 'block';
+                table.style.display = 'none';
+                return;
+            }
+
+            empty.style.display = 'none';
+            table.style.display = 'block';
+
+            const typeLabels = { prd: 'PRD', request: 'Anfrage', estimate: 'Schatzung' };
+            const typeIcons = { prd: '📄', request: '📬', estimate: '💰' };
+
+            body.innerHTML = allData.map(item => `
+                <tr style="border-bottom: 1px solid var(--color-border);">
+                    <td style="padding: var(--space-3) var(--space-4);"><span class="type-badge type-badge-${item.type}">${typeIcons[item.type]} ${typeLabels[item.type]}</span></td>
+                    <td style="padding: var(--space-3) var(--space-4); font-size: 0.875rem;">${escapeHtml(item.name)}</td>
+                    <td style="padding: var(--space-3) var(--space-4); font-size: 0.875rem;">${escapeHtml(item.email)}</td>
+                    <td style="padding: var(--space-3) var(--space-4); font-size: 0.875rem;">${formatDate(item.date)}</td>
+                    <td style="padding: var(--space-3) var(--space-4);">
+                        <button class="dash-action" onclick='viewDashItem(${JSON.stringify(item.data).replace(/'/g, "&#39;")})' title="Anzeigen">👁️</button>
+                        <button class="dash-action" onclick='downloadDashItem(${JSON.stringify(item).replace(/'/g, "&#39;")})' title="Download">📥</button>
+                        <button class="dash-action" onclick="deleteDashItem('${item.type}', ${item.id || 0})" title="Loschen">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterDashboard(filter) {
+            currentDashFilter = filter;
+            document.querySelectorAll('.dash-filter').forEach(f => f.classList.toggle('active', f.dataset.filter === filter));
+            loadDashboard();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text || '';
+            return div.innerHTML;
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function viewDashItem(data) {
+            alert(JSON.stringify(data, null, 2));
+        }
+
+        function downloadDashItem(item) {
+            const blob = new Blob([JSON.stringify(item.data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = item.type + '-' + new Date().toISOString().split('T')[0] + '.json';
+            a.click();
+        }
+
+        function deleteDashItem(type, id) {
+            if (!confirm('Eintrag wirklich loschen?')) return;
+            if (type === 'prd') localStorage.removeItem('prdData');
+            else if (type === 'request') {
+                const arr = JSON.parse(localStorage.getItem('contactRequests') || '[]');
+                arr.splice(id, 1);
+                localStorage.setItem('contactRequests', JSON.stringify(arr));
+            } else if (type === 'estimate') {
+                const arr = JSON.parse(localStorage.getItem('costEstimates') || '[]');
+                arr.splice(id, 1);
+                localStorage.setItem('costEstimates', JSON.stringify(arr));
+            }
+            loadDashboard();
+        }
+
+        function exportAll() {
+            const data = {
+                exportedAt: new Date().toISOString(),
+                prd: JSON.parse(localStorage.getItem('prdData') || 'null'),
+                contactRequests: JSON.parse(localStorage.getItem('contactRequests') || '[]'),
+                costEstimates: JSON.parse(localStorage.getItem('costEstimates') || '[]')
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'dashboard-export-' + new Date().toISOString().split('T')[0] + '.json';
+            a.click();
+        }
+
+        function clearAll() {
+            if (!confirm('ALLE Daten wirklich loschen?')) return;
+            localStorage.removeItem('prdData');
+            localStorage.removeItem('contactRequests');
+            localStorage.removeItem('costEstimates');
+            loadDashboard();
+        }
+
+        // Init
+        calculate();
+        loadDashboard();
+    </script>
+</body>
+</html>
