@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Digitale Dinge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/design-system.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="../index.html" class="nav-logo">Digitale<span>Dinge</span></a>
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Tools</a></li>
+                    <li><a href="../prd-generator/index.html" class="nav-link">PRD Generator</a></li>
+                    <li><a href="../cost-calculator/index.html" class="nav-link">Kostenrechner</a></li>
+                    <li><a href="../contact-form/index.html" class="nav-link">Kontakt</a></li>
+                    <li><a href="index.html" class="btn btn-primary btn-sm">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div class="header-content">
+                    <h1>Dashboard</h1>
+                    <p>Ubersicht aller Anfragen und PRDs</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline btn-sm" onclick="exportAll()">
+                        Export JSON
+                    </button>
+                    <button class="btn btn-ghost btn-sm" onclick="clearAll()">
+                        Alle loschen
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-blue">📄</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="prdCount">0</span>
+                        <span class="stat-label">PRDs erstellt</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-orange">📬</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="requestCount">0</span>
+                        <span class="stat-label">Anfragen</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-green">💰</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="estimateCount">0</span>
+                        <span class="stat-label">Schatzungen</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-purple">📊</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="totalCount">0</span>
+                        <span class="stat-label">Gesamt</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="all" onclick="switchTab('all')">Alle</button>
+                <button class="tab" data-tab="prds" onclick="switchTab('prds')">PRDs</button>
+                <button class="tab" data-tab="requests" onclick="switchTab('requests')">Anfragen</button>
+                <button class="tab" data-tab="estimates" onclick="switchTab('estimates')">Schatzungen</button>
+            </div>
+
+            <!-- Content -->
+            <div class="dashboard-content">
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <h3>Noch keine Eintrage</h3>
+                    <p>Erstellen Sie ein PRD oder senden Sie eine Anfrage, um hier Eintrage zu sehen.</p>
+                    <div class="empty-actions">
+                        <a href="../prd-generator/index.html" class="btn btn-primary">PRD erstellen</a>
+                        <a href="../contact-form/index.html" class="btn btn-outline">Anfrage senden</a>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div id="dataTable" class="data-table-wrapper" style="display: none;">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Typ</th>
+                                <th>Name/Projekt</th>
+                                <th>E-Mail</th>
+                                <th>Datum</th>
+                                <th>Aktionen</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal" style="display: none;">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Details</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <pre id="modalData"></pre>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Schliessen</button>
+                <button class="btn btn-primary" onclick="downloadCurrent()">Herunterladen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mini-footer">
+        <div class="container">
+            <span>&copy; 2026 Digitale Dinge GmbH</span>
+            <a href="https://digitaledin.ge/impressum.html">Impressum</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

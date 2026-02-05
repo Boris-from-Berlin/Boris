@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projektkosten-Rechner | Digitale Dinge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/design-system.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="../index.html" class="nav-logo">Digitale<span>Dinge</span></a>
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Tools</a></li>
+                    <li><a href="../prd-generator/index.html" class="nav-link">PRD Generator</a></li>
+                    <li><a href="index.html" class="nav-link active">Kostenrechner</a></li>
+                    <li><a href="../contact-form/index.html" class="nav-link">Kontakt</a></li>
+                    <li><a href="../dashboard/index.html" class="btn btn-primary btn-sm">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <!-- Header -->
+            <div class="calc-header">
+                <span class="badge badge-accent">Kostenrechner</span>
+                <h1>Was kostet Ihr Projekt?</h1>
+                <p>Erhalten Sie eine erste Schatzung fur Ihr Entwicklungsprojekt.</p>
+            </div>
+
+            <div class="calc-grid">
+                <!-- Calculator -->
+                <div class="calc-form">
+                    <!-- Project Type -->
+                    <div class="calc-section">
+                        <h3>Projektart</h3>
+                        <div class="type-grid">
+                            <label class="type-card">
+                                <input type="radio" name="projectType" value="web" checked>
+                                <div class="type-content">
+                                    <span class="type-icon">🌐</span>
+                                    <span class="type-name">Web-App</span>
+                                    <span class="type-desc">Browser-basiert</span>
+                                </div>
+                            </label>
+                            <label class="type-card">
+                                <input type="radio" name="projectType" value="mobile">
+                                <div class="type-content">
+                                    <span class="type-icon">📱</span>
+                                    <span class="type-name">Mobile App</span>
+                                    <span class="type-desc">iOS & Android</span>
+                                </div>
+                            </label>
+                            <label class="type-card">
+                                <input type="radio" name="projectType" value="both">
+                                <div class="type-content">
+                                    <span class="type-icon">🔗</span>
+                                    <span class="type-name">Web + Mobile</span>
+                                    <span class="type-desc">Alle Plattformen</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Complexity -->
+                    <div class="calc-section">
+                        <h3>Komplexitat</h3>
+                        <div class="complexity-slider">
+                            <input type="range" class="form-range" id="complexity" name="complexity" min="1" max="5" value="3">
+                            <div class="complexity-labels">
+                                <span>Einfach</span>
+                                <span>Standard</span>
+                                <span>Komplex</span>
+                            </div>
+                            <div class="complexity-description" id="complexityDesc">
+                                Standard-Funktionalitat mit ublichen Features
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="calc-section">
+                        <h3>Features</h3>
+                        <div class="feature-grid">
+                            <label class="feature-card">
+                                <input type="checkbox" name="features" value="auth" data-cost="2000">
+                                <div class="feature-content">
+                                    <span class="feature-icon">🔐</span>
+                                    <span class="feature-name">User Login</span>
+                                    <span class="feature-price">+2.000 EUR</span>
+                                </div>
+                            </label>
+                            <label class="feature-card">
+                                <input type="checkbox" name="features" value="payments" data-cost="4000">
+                                <div class="feature-content">
+                                    <span class="feature-icon">💳</span>
+                                    <span class="feature-name">Zahlungen</span>
+                                    <span class="feature-price">+4.000 EUR</span>
+                                </div>
+                            </label>
+                            <label class="feature-card">
+                                <input type="checkbox" name="features" value="admin" data-cost="3000">
+                                <div class="feature-content">
+                                    <span class="feature-icon">⚙️</span>
+                                    <span class="feature-name">Admin Panel</span>
+                                    <span class="feature-price">+3.000 EUR</span>
+                                </div>
+                            </label>
+                            <label class="feature-card">
+                                <input type="checkbox" name="features" value="notifications" data-cost="1500">
+                                <div class="feature-content">
+                                    <span class="feature-icon">🔔</span>
+                                    <span class="feature-name">Push/E-Mail</span>
+                                    <span class="feature-price">+1.500 EUR</span>
+                                </div>
+                            </label>
+                            <label class="feature-card">
+                                <input type="checkbox" name="features" value="search" data-cost="2000">
+                                <div class="feature-content">
+                                    <span class="feature-icon">🔍</span>
+                                    <span class="feature-name">Suche</span>
+                                    <span class="feature-price">+2.000 EUR</span>
+                                </div>
+                            </label>
+                            <label class="feature-card">
+                                <input type="checkbox" name="features" value="analytics" data-cost="2500">
+                                <div class="feature-content">
+                                    <span class="feature-icon">📊</span>
+                                    <span class="feature-name">Analytics</span>
+                                    <span class="feature-price">+2.500 EUR</span>
+                                </div>
+                            </label>
+                            <label class="feature-card">
+                                <input type="checkbox" name="features" value="api" data-cost="3500">
+                                <div class="feature-content">
+                                    <span class="feature-icon">🔌</span>
+                                    <span class="feature-name">API/Integration</span>
+                                    <span class="feature-price">+3.500 EUR</span>
+                                </div>
+                            </label>
+                            <label class="feature-card">
+                                <input type="checkbox" name="features" value="multilang" data-cost="2000">
+                                <div class="feature-content">
+                                    <span class="feature-icon">🌍</span>
+                                    <span class="feature-name">Mehrsprachig</span>
+                                    <span class="feature-price">+2.000 EUR</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Design -->
+                    <div class="calc-section">
+                        <h3>Design</h3>
+                        <div class="radio-grid">
+                            <label class="form-check form-check-radio">
+                                <input type="radio" name="design" value="basic" data-cost="0" checked>
+                                <span class="form-check-box"></span>
+                                <span class="form-check-label">Basic (Template)</span>
+                            </label>
+                            <label class="form-check form-check-radio">
+                                <input type="radio" name="design" value="custom" data-cost="5000">
+                                <span class="form-check-box"></span>
+                                <span class="form-check-label">Custom Design (+5.000 EUR)</span>
+                            </label>
+                            <label class="form-check form-check-radio">
+                                <input type="radio" name="design" value="premium" data-cost="12000">
+                                <span class="form-check-box"></span>
+                                <span class="form-check-label">Premium UX (+12.000 EUR)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="calc-section">
+                        <h3>Timeline</h3>
+                        <div class="radio-grid">
+                            <label class="form-check form-check-radio">
+                                <input type="radio" name="timeline" value="relaxed" data-multiplier="1" checked>
+                                <span class="form-check-box"></span>
+                                <span class="form-check-label">Flexibel (Standard)</span>
+                            </label>
+                            <label class="form-check form-check-radio">
+                                <input type="radio" name="timeline" value="normal" data-multiplier="1.1">
+                                <span class="form-check-box"></span>
+                                <span class="form-check-label">Normal (+10%)</span>
+                            </label>
+                            <label class="form-check form-check-radio">
+                                <input type="radio" name="timeline" value="rush" data-multiplier="1.3">
+                                <span class="form-check-box"></span>
+                                <span class="form-check-label">Eilig (+30%)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div class="calc-result">
+                    <div class="result-card">
+                        <div class="result-header">
+                            <h3>Geschatzte Kosten</h3>
+                            <span class="badge badge-primary">Unverbindlich</span>
+                        </div>
+
+                        <div class="result-price">
+                            <span class="price-label">Gesamtkosten</span>
+                            <span class="price-value" id="totalPrice">15.000</span>
+                            <span class="price-currency">EUR</span>
+                        </div>
+
+                        <div class="result-range">
+                            <span class="range-label">Realistischer Bereich:</span>
+                            <span class="range-value" id="priceRange">12.750 - 18.000 EUR</span>
+                        </div>
+
+                        <div class="result-breakdown">
+                            <h4>Aufschlusselung</h4>
+                            <div class="breakdown-list" id="breakdownList">
+                                <div class="breakdown-item">
+                                    <span>Basis (Web-App)</span>
+                                    <span>8.000 EUR</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Komplexitat (Standard)</span>
+                                    <span>+0 EUR</span>
+                                </div>
+                            </div>
+                            <div class="breakdown-total">
+                                <span>Gesamt</span>
+                                <span id="breakdownTotal">8.000 EUR</span>
+                            </div>
+                        </div>
+
+                        <div class="result-note">
+                            <p>Diese Schatzung basiert auf Durchschnittswerten. Der tatsachliche Preis hangt von den spezifischen Anforderungen ab.</p>
+                        </div>
+
+                        <div class="result-actions">
+                            <a href="../contact-form/index.html" class="btn btn-accent btn-lg">Jetzt Anfrage starten</a>
+                            <button type="button" class="btn btn-outline" onclick="downloadEstimate()">Schatzung speichern</button>
+                        </div>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="trust-indicators">
+                        <div class="trust-item">
+                            <span class="trust-icon">✓</span>
+                            <span>Kostenlos & unverbindlich</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">✓</span>
+                            <span>Transparente Kalkulation</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">✓</span>
+                            <span>Keine versteckten Kosten</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mini-footer">
+        <div class="container">
+            <span>&copy; 2026 Digitale Dinge GmbH</span>
+            <a href="https://digitaledin.ge/impressum.html">Impressum</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

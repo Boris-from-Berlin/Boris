@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anfrage | Digitale Dinge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/design-system.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="../index.html" class="nav-logo">Digitale<span>Dinge</span></a>
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Tools</a></li>
+                    <li><a href="../prd-generator/index.html" class="nav-link">PRD Generator</a></li>
+                    <li><a href="../cost-calculator/index.html" class="nav-link">Kostenrechner</a></li>
+                    <li><a href="index.html" class="nav-link active">Kontakt</a></li>
+                    <li><a href="../dashboard/index.html" class="btn btn-primary btn-sm">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Form -->
+                <div class="contact-form-wrapper">
+                    <div class="form-header">
+                        <span class="badge badge-primary">Kontakt</span>
+                        <h1>Projekt anfragen</h1>
+                        <p>Erzahlen Sie uns von Ihrem Projekt. Wir melden uns innerhalb von 24 Stunden.</p>
+                    </div>
+
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label required">Ihr Name</label>
+                                <input type="text" class="form-input" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">E-Mail</label>
+                                <input type="email" class="form-input" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Unternehmen</label>
+                                <input type="text" class="form-input" name="company">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefon</label>
+                                <input type="tel" class="form-input" name="phone">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required">Projektart</label>
+                            <div class="project-type-grid">
+                                <label class="project-type-card">
+                                    <input type="radio" name="projectType" value="web" required>
+                                    <div class="project-type-content">
+                                        <span class="project-type-icon">🌐</span>
+                                        <span>Web-App</span>
+                                    </div>
+                                </label>
+                                <label class="project-type-card">
+                                    <input type="radio" name="projectType" value="mobile">
+                                    <div class="project-type-content">
+                                        <span class="project-type-icon">📱</span>
+                                        <span>Mobile App</span>
+                                    </div>
+                                </label>
+                                <label class="project-type-card">
+                                    <input type="radio" name="projectType" value="both">
+                                    <div class="project-type-content">
+                                        <span class="project-type-icon">🔗</span>
+                                        <span>Beides</span>
+                                    </div>
+                                </label>
+                                <label class="project-type-card">
+                                    <input type="radio" name="projectType" value="other">
+                                    <div class="project-type-content">
+                                        <span class="project-type-icon">💡</span>
+                                        <span>Sonstiges</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required">Projektbeschreibung</label>
+                            <textarea class="form-textarea" name="description" required rows="4" placeholder="Beschreiben Sie Ihr Projekt kurz..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Budget</label>
+                                <select class="form-select" name="budget">
+                                    <option value="">Bitte wahlen...</option>
+                                    <option value="<10k">&lt; 10.000 EUR</option>
+                                    <option value="10-25k">10.000 - 25.000 EUR</option>
+                                    <option value="25-50k">25.000 - 50.000 EUR</option>
+                                    <option value="50-100k">50.000 - 100.000 EUR</option>
+                                    <option value=">100k">&gt; 100.000 EUR</option>
+                                    <option value="unknown">Noch nicht definiert</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Timeline</label>
+                                <select class="form-select" name="timeline">
+                                    <option value="">Bitte wahlen...</option>
+                                    <option value="asap">So schnell wie moglich</option>
+                                    <option value="1-2m">1-2 Monate</option>
+                                    <option value="3-6m">3-6 Monate</option>
+                                    <option value="6m+">6+ Monate</option>
+                                    <option value="flexible">Flexibel</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Wie haben Sie von uns erfahren?</label>
+                            <select class="form-select" name="source">
+                                <option value="">Bitte wahlen...</option>
+                                <option value="google">Google</option>
+                                <option value="referral">Empfehlung</option>
+                                <option value="social">Social Media</option>
+                                <option value="event">Event/Messe</option>
+                                <option value="other">Sonstiges</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-check">
+                                <input type="checkbox" name="privacy" required>
+                                <span class="form-check-box"></span>
+                                <span class="form-check-label">
+                                    Ich habe die <a href="#" target="_blank">Datenschutzerklarung</a> gelesen und stimme der Verarbeitung meiner Daten zu.
+                                </span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent btn-lg">
+                            Anfrage senden
+                        </button>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="success-message" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h2>Vielen Dank!</h2>
+                        <p>Wir haben Ihre Anfrage erhalten und melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+                        <a href="../index.html" class="btn btn-outline">Zur Ubersicht</a>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="contact-sidebar">
+                    <!-- Contact Info -->
+                    <div class="info-card">
+                        <h3>Direkter Kontakt</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <span class="info-icon">📧</span>
+                                <div>
+                                    <span class="info-label">E-Mail</span>
+                                    <a href="mailto:hallo@digitaledin.ge">hallo@digitaledin.ge</a>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">📞</span>
+                                <div>
+                                    <span class="info-label">Telefon</span>
+                                    <a href="tel:+493303539270">+49 3303 53 92 70 80</a>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-icon">📍</span>
+                                <div>
+                                    <span class="info-label">Adresse</span>
+                                    <span>Johann-Gottlieb-Fichte-Str. 7<br>16540 Hohen Neuendorf</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="info-card">
+                        <h3>Schon vorbereitet?</h3>
+                        <p class="text-muted mb-4">Nutzen Sie unsere Tools fur eine noch bessere Projektvorbereitung.</p>
+                        <div class="quick-links">
+                            <a href="../prd-generator/index.html" class="quick-link">
+                                <span class="quick-link-icon">📄</span>
+                                <span>PRD erstellen</span>
+                            </a>
+                            <a href="../cost-calculator/index.html" class="quick-link">
+                                <span class="quick-link-icon">💰</span>
+                                <span>Kosten kalkulieren</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Response Time -->
+                    <div class="response-card">
+                        <div class="response-icon">⚡</div>
+                        <div class="response-text">
+                            <strong>Schnelle Antwort</strong>
+                            <span>Innerhalb von 24 Stunden</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mini-footer">
+        <div class="container">
+            <span>&copy; 2026 Digitale Dinge GmbH</span>
+            <a href="https://digitaledin.ge/impressum.html">Impressum</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

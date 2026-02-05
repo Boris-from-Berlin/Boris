@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools | Digitale Dinge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared/design-system.css">
+    <style>
+        .tool-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-normal);
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tool-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: var(--space-4);
+        }
+
+        .tool-icon-blue {
+            background: rgba(30, 64, 175, 0.1);
+            color: var(--color-primary);
+        }
+
+        .tool-icon-orange {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--color-accent);
+        }
+
+        .tool-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-semibold);
+            margin-bottom: var(--space-2);
+        }
+
+        .tool-description {
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-6);
+            line-height: var(--leading-relaxed);
+        }
+
+        .tool-features {
+            list-style: none;
+            margin-bottom: var(--space-6);
+        }
+
+        .tool-features li {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            padding: var(--space-1) 0;
+        }
+
+        .tool-features li::before {
+            content: '✓';
+            color: var(--color-success);
+            font-weight: var(--font-bold);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-8);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-bold);
+            color: var(--color-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .stat-number span {
+            color: var(--color-accent);
+        }
+
+        .stat-label {
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: var(--color-white);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-16);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: var(--color-white);
+            margin-bottom: var(--space-4);
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: var(--space-8);
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-6);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="nav-logo">Digitale<span>Dinge</span></a>
+                <ul class="nav-links">
+                    <li><a href="#tools" class="nav-link active">Tools</a></li>
+                    <li><a href="prd-generator/index.html" class="nav-link">PRD Generator</a></li>
+                    <li><a href="cost-calculator/index.html" class="nav-link">Kostenrechner</a></li>
+                    <li><a href="contact-form/index.html" class="nav-link">Kontakt</a></li>
+                    <li><a href="dashboard/index.html" class="btn btn-primary btn-sm">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" style="padding-top: 140px;">
+        <div class="container">
+            <span class="badge badge-accent">Digitale Werkzeuge</span>
+            <h1 class="hero-title">
+                Ihre Projekte.<br>
+                <span class="text-gradient">Professionell geplant.</span>
+            </h1>
+            <p class="hero-description">
+                Nutzen Sie unsere kostenlosen Tools, um Ihr Projekt perfekt vorzubereiten -
+                vom PRD bis zum Kostenvoranschlag.
+            </p>
+            <div class="hero-actions">
+                <a href="prd-generator/index.html" class="btn btn-primary btn-lg">PRD erstellen</a>
+                <a href="cost-calculator/index.html" class="btn btn-outline btn-lg">Kosten berechnen</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section bg-gray">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">500<span>+</span></div>
+                    <div class="stat-label">PRDs erstellt</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">2.5<span>M</span></div>
+                    <div class="stat-label">Projektvolumen kalkuliert</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">98<span>%</span></div>
+                    <div class="stat-label">Kundenzufriedenheit</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24<span>h</span></div>
+                    <div class="stat-label">Antwortzeit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="section" id="tools">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-primary section-badge">Unsere Tools</span>
+                <h2 class="section-title">Alles fur Ihren Projekterfolg</h2>
+                <p class="section-description">
+                    Von der ersten Idee bis zum fertigen Projekt - unsere Tools begleiten Sie durch jeden Schritt.
+                </p>
+            </div>
+
+            <div class="grid grid-2">
+                <!-- PRD Generator -->
+                <div class="card tool-card">
+                    <div class="tool-icon tool-icon-blue">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tool-title">PRD Generator</h3>
+                    <p class="tool-description">
+                        Erstellen Sie ein professionelles Product Requirements Document durch
+                        unseren strukturierten Fragebogen. Perfekt fur die Projektplanung.
+                    </p>
+                    <ul class="tool-features">
+                        <li>71 strukturierte Fragen</li>
+                        <li>13 thematische Sektionen</li>
+                        <li>PDF-Export im Unternehmensdesign</li>
+                        <li>Automatische Zusammenfassung</li>
+                    </ul>
+                    <a href="prd-generator/index.html" class="btn btn-primary">PRD erstellen</a>
+                </div>
+
+                <!-- Cost Calculator -->
+                <div class="card tool-card">
+                    <div class="tool-icon tool-icon-orange">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tool-title">Projektkosten-Rechner</h3>
+                    <p class="tool-description">
+                        Kalkulieren Sie die geschatzten Kosten fur Ihr Projekt.
+                        Transparent und nachvollziehbar aufgeschlusselt.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Interaktive Kalkulation</li>
+                        <li>Aufschlusselung nach Bereichen</li>
+                        <li>Verschiedene Projekttypen</li>
+                        <li>Sofortiges Ergebnis</li>
+                    </ul>
+                    <a href="cost-calculator/index.html" class="btn btn-accent">Kosten berechnen</a>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="card tool-card">
+                    <div class="tool-icon tool-icon-blue">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tool-title">Anfrage-Formular</h3>
+                    <p class="tool-description">
+                        Starten Sie Ihr Projekt mit einer strukturierten Anfrage.
+                        Wir melden uns innerhalb von 24 Stunden.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Schnelle Projektanfrage</li>
+                        <li>Budgetrahmen angeben</li>
+                        <li>Timeline definieren</li>
+                        <li>Direkte Weiterleitung</li>
+                    </ul>
+                    <a href="contact-form/index.html" class="btn btn-outline">Anfrage starten</a>
+                </div>
+
+                <!-- Dashboard -->
+                <div class="card tool-card">
+                    <div class="tool-icon tool-icon-orange">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zm12 0a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tool-title">Dashboard</h3>
+                    <p class="tool-description">
+                        Ubersicht aller eingegangenen Anfragen und PRDs.
+                        Verwalten Sie Ihre Projekte an einem Ort.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Alle Anfragen im Blick</li>
+                        <li>Status-Tracking</li>
+                        <li>Export-Funktionen</li>
+                        <li>Filterbare Ansichten</li>
+                    </ul>
+                    <a href="dashboard/index.html" class="btn btn-outline">Zum Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Bereit fur Ihr nachstes Projekt?</h2>
+                <p>Starten Sie jetzt mit unserem PRD-Generator und bringen Sie Ihre Ideen strukturiert auf Papier.</p>
+                <div class="hero-actions">
+                    <a href="prd-generator/index.html" class="btn btn-white btn-lg">Jetzt starten</a>
+                    <a href="contact-form/index.html" class="btn btn-ghost btn-lg" style="color: white; border: 2px solid rgba(255,255,255,0.3);">Kontakt aufnehmen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Digitale<span>Dinge</span></div>
+                    <p style="margin-bottom: var(--space-6);">
+                        Digitale Losungen fur Ihr Business. Von der Idee bis zur Umsetzung.
+                    </p>
+                    <p style="font-size: var(--text-sm);">
+                        Digitale Dinge GmbH<br>
+                        Johann-Gottlieb-Fichte-Str. 7<br>
+                        16540 Hohen Neuendorf
+                    </p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="prd-generator/index.html" class="footer-link">PRD Generator</a></li>
+                        <li><a href="cost-calculator/index.html" class="footer-link">Kostenrechner</a></li>
+                        <li><a href="contact-form/index.html" class="footer-link">Kontakt</a></li>
+                        <li><a href="dashboard/index.html" class="footer-link">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Unternehmen</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://digitaledin.ge" class="footer-link">Website</a></li>
+                        <li><a href="https://digitaledin.ge/impressum.html" class="footer-link">Impressum</a></li>
+                        <li><a href="#" class="footer-link">Datenschutz</a></li>
+                        <li><a href="#" class="footer-link">AGB</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Kontakt</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+493303539270" class="footer-link">+49 3303 53 92 70 80</a></li>
+                        <li><a href="mailto:hallo@digitaledin.ge" class="footer-link">hallo@digitaledin.ge</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Digitale Dinge GmbH. Alle Rechte vorbehalten.</span>
+                <span>Made with ♥ in Berlin</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
