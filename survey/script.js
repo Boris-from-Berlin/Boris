@@ -96,8 +96,12 @@ function validateSection(section) {
     });
 
     if (!isValid) {
-        // Show error message
-        alert('Bitte fullen Sie alle Pflichtfelder aus.');
+        // Guide user to the first error
+        const firstError = section.querySelector('.error');
+        if (firstError) {
+            firstError.focus();
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
     }
 
     return isValid;
@@ -172,7 +176,7 @@ function addStakeholder() {
         <input type="text" name="stakeholder_name[]" placeholder="Name">
         <input type="text" name="stakeholder_role[]" placeholder="Rolle">
         <input type="text" name="stakeholder_responsibility[]" placeholder="Verantwortungsbereich">
-        <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+        <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
     `;
     container.appendChild(entry);
 }
@@ -220,7 +224,9 @@ function addPersona() {
 }
 
 function removePersona(btn) {
-    btn.closest('.persona-card').remove();
+    if (confirm('Möchten Sie diese Persona wirklich entfernen?')) {
+        btn.closest('.persona-card').remove();
+    }
 }
 
 function addGoal() {
@@ -230,8 +236,8 @@ function addGoal() {
     entry.className = 'goal-entry';
     entry.innerHTML = `
         <span class="goal-number">${goalCount}</span>
-        <input type="text" name="goals[]" placeholder="Ziel eingeben...">
-        <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+        <input type="text" name="goals[]" required placeholder="Ziel eingeben...">
+        <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
     `;
     container.appendChild(entry);
 }
@@ -284,7 +290,9 @@ function addFeature() {
 }
 
 function removeFeature(btn) {
-    btn.closest('.feature-card').remove();
+    if (confirm('Möchten Sie dieses Feature wirklich entfernen?')) {
+        btn.closest('.feature-card').remove();
+    }
 }
 
 function addRole() {
@@ -294,7 +302,7 @@ function addRole() {
     entry.innerHTML = `
         <input type="text" name="role_name[]" placeholder="Rollenname">
         <input type="text" name="role_permissions[]" placeholder="Berechtigungen">
-        <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+        <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
     `;
     container.appendChild(entry);
 }
@@ -311,7 +319,7 @@ function addIntegration() {
             <option value="import">Nur Import</option>
             <option value="export">Nur Export</option>
         </select>
-        <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+        <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
     `;
     container.appendChild(entry);
 }
@@ -322,7 +330,7 @@ function addInspiration() {
     entry.className = 'inspiration-entry';
     entry.innerHTML = `
         <input type="url" name="inspirations[]" placeholder="https://example.com">
-        <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+        <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
     `;
     container.appendChild(entry);
 }
@@ -333,7 +341,7 @@ function addTrackingEvent() {
     entry.className = 'event-entry';
     entry.innerHTML = `
         <input type="text" name="trackingEvents[]" placeholder="z.B. Button Click, Form Submit, Page View">
-        <button type="button" class="btn-remove" onclick="removeEntry(this)">-</button>
+        <button type="button" class="btn-remove" onclick="removeEntry(this)" aria-label="Eintrag entfernen">-</button>
     `;
     container.appendChild(entry);
 }

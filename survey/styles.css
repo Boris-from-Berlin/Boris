@@ -237,6 +237,22 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
+.btn:focus-visible,
+.btn-add:focus-visible,
+.btn-remove:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+.error {
+    border-color: var(--color-error) !important;
+}
+
+.error:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+}
+
 input::placeholder,
 textarea::placeholder {
     color: var(--color-text-muted);
